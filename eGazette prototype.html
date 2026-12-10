@@ -1,0 +1,1113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eGazette – clickable prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..600&amp;family=Outfit:wght@300..700&amp;display=swap">
+<style>
+/* ==========================================================================
+   CDPI Color System
+   Source of truth: "CDPI Design tokens.fig" (Color System frame) +
+   cdpi.dev website palette. Light theme is primary.
+   All hex values transcribed verbatim from the Figma token board.
+   ========================================================================== */
+:root {
+  /* ---- Primary · Indigo (brand core) ------------------------------------ */
+  --primary-100: #b2b2ed;
+  --primary-200: #6564db;   /* CDPI core brand indigo */
+  --primary-300: #3634d0;
+  --primary-400: #2726a4;
+  --primary-500: #1c1b74;
+  --primary: var(--primary-200);
+  /* Brand gradient (website hero) */
+  --gradient-brand: linear-gradient(135deg, #921cf6 0%, #6861dd 100%);          /* @kind color */
+  --gradient-brand-soft: linear-gradient(135deg, #f3f8ff 0%, #fcf9ff 100%);      /* @kind color */
+  /* Soft light gradient — slides, newsletters, gentle section backdrops */
+  --gradient-light: linear-gradient(135deg, #f1e5fd 0%, #faf7ff 50%, #ecf3ff 100%); /* @kind color */
+
+  /* ---- Violet · accent palette ("New Color") ---------------------------- */
+  --violet-100: #f3ecf9;
+  --violet-200: #ceb2e7;
+  --violet-300: #a978d4;
+  --violet-400: #853dc2;
+  --violet-500: #5d2b88;
+  --violet-vivid: #921cf6;
+  --violet-surface: #f3e7ff;  /* signature soft-purple panel fill */
+  --violet-surface-2: #ead4ff;
+
+  /* ---- Neutral · grayscale ---------------------------------------------- */
+  --neutral-0:    #ffffff;
+  --neutral-100:  #f6f8fa;   /* app surface */
+  --neutral-200:  #e8e8e8;
+  --neutral-300:  #d2d2d2;
+  --neutral-400:  #bbbbbb;
+  --neutral-500:  #a4a4a4;
+  --neutral-600:  #8e8e8e;
+  --neutral-700:  #777777;
+  --neutral-800:  #606060;
+  --neutral-900:  #4a4a4a;
+  --neutral-1000: #333333;
+  --ink:          #2d3339;   /* primary body text */
+  --ink-strong:   #0f0f0f;
+  --ink-panel:    #1f1f1f;   /* dark section background */
+
+  /* ---- Secondary · Yellow ----------------------------------------------- */
+  --yellow-100: #ffebb5;
+  --yellow-200: #ffd66b;
+  --yellow-300: #ffc328;
+  --yellow-400: #e3a400;
+  --yellow-500: #a07400;
+
+  /* ---- Secondary · Blue ------------------------------------------------- */
+  --blue-100: #b5e5ff;
+  --blue-200: #6bcaff;
+  --blue-300: #28aaff;
+  --blue-400: #0083e3;
+  --blue-500: #005ca0;
+
+  /* ---- Secondary · Orange ----------------------------------------------- */
+  --orange-100: #ffd0b5;
+  --orange-200: #ffa06b;
+  --orange-300: #ff7528;
+  --orange-400: #e35100;
+  --orange-500: #a03900;
+
+  /* ---- Secondary · Green ------------------------------------------------ */
+  --green-100: #cfeace;
+  --green-200: #6ebf6c;
+  --green-300: #48a146;
+  --green-400: #337131;
+  --green-500: #22521f;
+
+  /* ---- Feedback / semantic ---------------------------------------------- */
+  --success:      #1fc16b;
+  --success-soft: #cfeace;
+  --warning:      #ffdb43;
+  --warning-deep: #dfb400;
+  --error:        #fb3748;
+  --error-deep:   #d00416;
+  --info:         #6bcaff;
+
+  /* ==== Semantic aliases (use these in components) ======================= */
+  --surface-page:    var(--neutral-0);
+  --surface-app:     var(--neutral-100);
+  --surface-card:    var(--neutral-0);
+  --surface-panel:   var(--violet-surface);
+  --surface-inverse: var(--ink-panel);
+
+  --text-strong:  var(--ink-strong);
+  --text-body:    var(--ink);
+  --text-muted:   var(--neutral-700);
+  --text-subtle:  var(--neutral-500);
+  --text-invert:  var(--neutral-0);
+  --text-link:    var(--primary-200);
+  --text-link-hover: var(--primary-300);
+  --text-on-primary: var(--neutral-0);
+
+  --border-subtle:  rgba(0,0,0,0.1);
+  --border-default: var(--neutral-300);
+  --border-strong:  var(--neutral-1000);
+
+  --focus-ring: var(--primary-200);
+}
+
+/* ==========================================================================
+   CDPI Typography System
+   Fonts: Lora (serif) for display + headings, Outfit (sans) for body + UI.
+   Scale transcribed verbatim from the Figma Typography System frame
+   (H-1…H-7 headings on Lora; B-1…B-5 body on Outfit). LH = 1.5 × size.
+   ========================================================================== */
+:root {
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;      /* headings / display */
+  --font-sans:  'Outfit', -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; /* body / UI */
+  --font-display: var(--font-serif);
+  --font-body:    var(--font-sans);
+
+  /* Weights */
+  --fw-light:    300;  /* @kind font */
+  --fw-regular:  400;  /* @kind font */
+  --fw-medium:   500;  /* @kind font */
+  --fw-semibold: 600;  /* @kind font */
+  --fw-bold:     700;  /* @kind font */
+
+  /* ---- Heading scale (Lora) --------------------------------------------- */
+  --h1-size: 68px;  --h1-lh: 102px;
+  --h2-size: 56px;  --h2-lh: 84px;
+  --h3-size: 46px;  --h3-lh: 69px;
+  --h4-size: 38px;  --h4-lh: 57px;
+  --h5-size: 32px;  --h5-lh: 48px;
+  --h6-size: 26px;  --h6-lh: 39px;
+  --h7-size: 22px;  --h7-lh: 33px;
+
+  /* ---- Body scale (Outfit) ---------------------------------------------- */
+  --b1-size: 18px;  --b1-lh: 27px;   /* Outfit Medium */
+  --b2-size: 16px;  --b2-lh: 24px;   /* Outfit Regular */
+  --b3-size: 14px;  --b3-lh: 21px;
+  --b4-size: 12px;  --b4-lh: 18px;
+  --b5-size: 10px;  --b5-lh: 15px;
+
+  --tracking-tight:  -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide:   0.04em;   /* eyebrows / all-caps labels */
+}
+
+/* Convenience utility classes ------------------------------------------- */
+.cdpi-display { font-family: var(--font-serif); font-weight: var(--fw-bold); font-size: var(--h1-size); line-height: var(--h1-lh); letter-spacing: var(--tracking-tight); color: var(--text-strong); }
+.cdpi-h2 { font-family: var(--font-serif); font-weight: var(--fw-bold); font-size: var(--h2-size); line-height: var(--h2-lh); color: var(--text-strong); }
+.cdpi-h3 { font-family: var(--font-serif); font-weight: var(--fw-bold); font-size: var(--h3-size); line-height: var(--h3-lh); color: var(--text-strong); }
+.cdpi-h4 { font-family: var(--font-serif); font-weight: var(--fw-bold); font-size: var(--h4-size); line-height: var(--h4-lh); color: var(--text-strong); }
+.cdpi-h5 { font-family: var(--font-serif); font-weight: var(--fw-bold); font-size: var(--h5-size); line-height: var(--h5-lh); color: var(--text-strong); }
+.cdpi-h6 { font-family: var(--font-serif); font-weight: var(--fw-bold); font-size: var(--h6-size); line-height: var(--h6-lh); color: var(--text-strong); }
+.cdpi-h7 { font-family: var(--font-serif); font-weight: var(--fw-bold); font-size: var(--h7-size); line-height: var(--h7-lh); color: var(--text-strong); }
+.cdpi-body-lg { font-family: var(--font-sans); font-weight: var(--fw-medium);  font-size: var(--b1-size); line-height: var(--b1-lh); color: var(--text-body); }
+.cdpi-body    { font-family: var(--font-sans); font-weight: var(--fw-regular); font-size: var(--b2-size); line-height: var(--b2-lh); color: var(--text-body); }
+.cdpi-body-sm { font-family: var(--font-sans); font-weight: var(--fw-regular); font-size: var(--b3-size); line-height: var(--b3-lh); color: var(--text-body); }
+.cdpi-caption { font-family: var(--font-sans); font-weight: var(--fw-regular); font-size: var(--b4-size); line-height: var(--b4-lh); color: var(--text-muted); }
+.cdpi-eyebrow { font-family: var(--font-sans); font-weight: var(--fw-semibold); font-size: var(--b4-size); line-height: var(--b4-lh); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--text-muted); }
+
+/* ==========================================================================
+   CDPI Spacing · Radius · Stroke · Elevation
+   Transcribed verbatim from the Figma Spacing / Radius / Stroke / Effect
+   token boards. Elevation shadows E1–E3 are approximated from the brand's
+   signature soft card shadow (E0 = none).
+   ========================================================================== */
+:root {
+  /* ---- Spacing (px) ----------------------------------------------------- */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-7:  32px;
+  --space-8:  40px;
+  --space-9:  48px;
+  --space-10: 56px;
+
+  /* ---- Radius ----------------------------------------------------------- */
+  --radius-1: 8px;
+  --radius-2: 16px;
+  --radius-3: 24px;
+  --radius-4: 32px;
+  --radius-5: 40px;
+  --radius-6: 48px;
+  --radius-7: 64px;
+  --radius-full: 999px;
+
+  /* ---- Stroke widths ---------------------------------------------------- */
+  --stroke-1: 2px;
+  --stroke-2: 4px;
+  --stroke-3: 6px;
+  --hairline: 1px;
+
+  /* ---- Elevation -------------------------------------------------------- */
+  --elevation-0: none;
+  --elevation-1: 0px 1px 2px 0px rgba(0,0,0,0.05);
+  --elevation-2: 0px 4px 12px 0px rgba(0,0,0,0.06);
+  --elevation-3: 0px 3px 50px 0px rgba(0,0,0,0.07); /* signature soft card shadow */
+  --elevation-glow: 0px 0px 32px 0px rgba(101,100,219,0.25);
+  --shadow-card: var(--elevation-3);
+}
+
+
+html,body{margin:0;background:#fff}
+html:root{--text-body:#000;--text-strong:#000;--ink:#000;--ink-strong:#000;--text-muted:#000;--text-subtle:#4a4a4a;--primary-300:#000;--primary-400:#000;--green-400:#000;--blue-500:#000;--yellow-500:#000;--neutral-1000:#000;--error-deep:#000;--border-default:#767676}
+body{color:#000;font-family:var(--font-sans)}
+a{color:#000;text-underline-offset:3px}a:hover{color:#000;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #2726a4;outline-offset:3px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:12px;z-index:10;background:#fff;padding:12px 16px}
+.r{accent-color:#2726a4;width:20px;height:20px;margin:2px 0 0;flex-shrink:0}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:none}
+.page[hidden]{display:none!important}
+h1[tabindex="-1"]:focus{outline:none}
+.mainnav{color:#000;text-decoration:none;padding:12px 0}
+.mainnav[aria-current="page"]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:10px}
+/* CDPI components, rendered as static markup */
+.btn{box-sizing:border-box;font-family:var(--font-sans);font-weight:var(--fw-medium);display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);border:1px solid transparent;border-radius:var(--radius-full);cursor:pointer;text-decoration:none;white-space:nowrap;line-height:1;transition:background 140ms ease,color 140ms ease}
+.btn:hover{text-decoration:none}
+.btn-sm{font-size:var(--b4-size);padding:8px 16px;min-height:34px}
+.btn-md{font-size:var(--b3-size);padding:11px 22px;min-height:42px}
+.btn-lg{font-size:var(--b2-size);padding:14px 28px;min-height:50px}
+.btn-primary{background:var(--primary-200);color:var(--text-on-primary)}.btn-primary:hover{background:#3634d0;color:#fff}
+.btn-secondary{background:var(--violet-surface);color:var(--primary-400)}.btn-secondary:hover{background:var(--violet-surface-2);color:#000}
+.btn-outline{background:transparent;color:var(--primary-300);border-color:var(--primary-200)}.btn-outline:hover{background:var(--violet-surface)}
+.btn-ghost{background:transparent;color:var(--text-body)}.btn-ghost:hover{background:var(--neutral-100);color:#000}
+.btn-inverse{background:#fff;color:var(--ink-strong)}.btn-inverse:hover{background:var(--neutral-200);color:#000}
+.field{display:flex;flex-direction:column;gap:var(--space-2);width:100%;font-family:var(--font-sans)}
+.field-label{font-size:var(--b3-size);font-weight:var(--fw-medium);color:var(--text-body)}
+.field-box{box-sizing:border-box;display:flex;align-items:center;gap:var(--space-2);padding:0 14px;background:#fff;border:1px solid var(--border-default);border-radius:var(--radius-1);transition:border-color 140ms ease,box-shadow 140ms ease}
+.field-box:focus-within{border-color:var(--primary-200);box-shadow:0 0 0 3px rgba(101,100,219,.25)}
+.field-box input{flex:1;min-width:0;border:none;outline:none;background:transparent;font-family:var(--font-sans);font-size:var(--b2-size);color:var(--text-body)}
+.field-box input::placeholder{color:#4a4a4a}
+.field-hint{font-size:var(--b4-size);color:var(--text-muted)}
+.sel-wrap{position:relative;width:100%}
+.sel-wrap select{box-sizing:border-box;width:100%;padding:0 40px 0 14px;appearance:none;-webkit-appearance:none;background:#fff;border:1px solid var(--border-default);border-radius:var(--radius-1);font-family:var(--font-sans);font-size:var(--b2-size);color:var(--text-body);cursor:pointer;transition:border-color 140ms ease,box-shadow 140ms ease}
+.sel-wrap select:focus-visible{outline:none;border-color:var(--primary-200);box-shadow:0 0 0 3px rgba(101,100,219,.25)}
+.sel-chev{position:absolute;right:14px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--text-subtle)}
+.card{box-sizing:border-box;font-family:var(--font-sans);transition:box-shadow 180ms ease,transform 180ms ease}
+.card-base{background:var(--surface-card);border:1px solid var(--border-subtle)}
+.card-panel{background:var(--surface-panel)}
+.card-outline{background:var(--surface-card);border:1px solid var(--border-default)}
+.card-inverse{background:var(--surface-inverse);color:var(--text-invert)}
+.card-elev{box-shadow:var(--elevation-2)}
+.card-i{cursor:pointer}
+a:hover>.card-i{transform:translateY(-2px);box-shadow:var(--elevation-2)}
+a:hover>.card-i.card-elev{box-shadow:var(--elevation-3)}
+.badge{display:inline-flex;align-items:center;gap:var(--space-2);font-family:var(--font-sans);font-weight:var(--fw-semibold);font-size:var(--b4-size);line-height:1;padding:5px 10px;border-radius:var(--radius-full)}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.badge-primary{background:var(--violet-surface);color:var(--primary-400)}
+.badge-neutral{background:var(--neutral-200);color:var(--neutral-1000)}
+.badge-success{background:var(--success-soft);color:var(--green-400)}
+.badge-warning{background:var(--yellow-100);color:var(--yellow-500)}
+.badge-error{background:#ffe0e3;color:var(--error-deep)}
+.badge-info{background:var(--blue-100);color:var(--blue-500)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header style="font-family: var(--font-sans); color: #000; background: #fff; border-bottom: 1px solid rgba(0,0,0,0.1); --primary-400: #000;">
+<div style="background: var(--violet-surface);">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px;">
+<p style="margin: 0; font-family: var(--font-serif); font-style: italic; font-size: 15px; line-height: 22px; color: #000;">India’s growth story shall be written on the canvas of “Planned Urban Development”</p>
+<nav aria-label="Site information" style="display: flex; flex-wrap: wrap; gap: 0 20px; font-size: 14px; line-height: 22px;">
+<a href="#" style="color: #000; padding: 2px 0;">About us</a>
+<a href="#" style="color: #000; padding: 2px 0;">Contact us</a>
+<a href="#" style="color: #000; padding: 2px 0;">Help</a>
+<a href="#" style="color: #000; padding: 2px 0;">Register</a>
+<a href="#" style="color: #000; padding: 2px 0;">Sign in</a>
+</nav>
+</div>
+</div>
+<div style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 40px;">
+<a href="#/home" style="display: flex; align-items: center; gap: 12px; color: #000; text-decoration: none; padding: 4px 0;">
+<svg aria-hidden="true" fill="none" height="44" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 48 48" width="44">
+<path d="M10 5.5 L30 5 L38 13 L38.5 42.5 L10.5 43 Z" fill="#fff"></path>
+<path d="M30 5 L30.5 13.5 L38 13"></path>
+<path d="M15 16 L26 15.6 M15 22 L33 21.6 M15 28 L28 27.7"></path>
+<circle cx="31" cy="35" fill="#f3e7ff" r="5"></circle>
+</svg>
+<span style="display: flex; flex-direction: column;">
+<span style="font-family: var(--font-serif); font-weight: 700; font-size: 26px; line-height: 30px;">eGazette</span>
+<span style="font-size: 13px; line-height: 18px;">The Gazette of India</span>
+</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; font-size: var(--b2-size); font-weight: 500;">
+<a class="mainnav" data-nav="home" href="#/home">Home</a><a class="mainnav" data-nav="search" href="#/search">Search</a><a class="mainnav" data-nav="laws" href="#/laws">Browse laws</a><a class="mainnav" data-nav="directory" href="#">Gazette directory</a><a class="mainnav" data-nav="verify" href="#/verify">Verify</a>
+<a class="btn btn-md btn-secondary" href="#/publish">e-Publish</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<div class="page" data-route="home" data-title="Home" hidden="">
+<section aria-labelledby="hero-title" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 48px 64px;">
+<div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-6);">
+<p style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase;">The Gazette of India</p>
+<h1 id="hero-title" style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h2-size); line-height: 1.15; letter-spacing: var(--tracking-tight); color: #000; text-wrap: balance;" tabindex="-1">Find, read and verify every official notice</h1>
+<p style="margin: 0; font-size: var(--b1-size); line-height: var(--b1-lh); max-width: 600px;">Acts, rules, orders and appointments of the Government of India. Each notice is digitally signed, so anyone can check that a copy is real.</p>
+<form aria-label="Search the Gazette" role="search" style="margin: var(--space-4) 0 0; display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-4);">
+<div style="flex: 1 1 300px; min-width: 0;">
+<div class="field"><label class="field-label" for="f-2">Search the Gazette</label><div class="field-box" style="height:52px"><input id="f-2" placeholder="Title, ministry or gazette ID" type="search"/></div></div>
+</div>
+<div style="flex: 1 1 200px; min-width: 0;">
+<div class="field"><label class="field-label" for="f-1">Keyword</label><div class="sel-wrap"><select id="f-1" style="height:52px"><option disabled="" selected="" value="">Select keyword</option><option>Acts</option><option>Appointment</option><option>Award</option><option>Bharat Ratna</option><option>Bills</option><option>Election</option><option>Indian Army</option><option>National</option><option>Ordinance</option><option>Padma Bhushan</option><option>Police</option><option>President</option><option>Prime Minister</option><option>Promotion</option><option>Recruitment Rules</option><option>Transfer</option></select><svg aria-hidden="true" class="sel-chev" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="14"><path d="m6 9 6 6 6-6"></path></svg></div></div>
+</div>
+<button class="btn btn-lg btn-secondary" type="submit">Search</button>
+</form>
+</div>
+<div style="flex: 0 1 360px; min-width: 0; display: flex; justify-content: center;">
+<svg aria-hidden="true" fill="none" height="300" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" style="max-width: 100%; height: auto;" viewbox="0 0 360 300" width="360">
+<path d="M16 272 C 80 268, 150 275, 220 270 S 320 268, 344 272"></path>
+<path d="M44 271 L40 256 M48 271 L50 252 M53 271 L60 258"></path>
+<path d="M300 270 L296 258 M305 270 L308 254 M310 270 L318 260"></path>
+<path d="M118 46 L236 40 L262 64 L268 252 L126 258 Z" fill="#fff"></path>
+<path d="M236 40 L238 66 L262 64"></path>
+<path d="M150 76 L214 72" stroke-width="5"></path>
+<path d="M150 104 L244 99 M151 122 L246 117 M152 140 L232 135.5 M153 158 L247 153 M154 176 L210 173"></path>
+<path d="M222 242 L216 266 L225 260 L231 268 L233 246"></path>
+<path d="M250 242 L256 266 L247 260 L241 268 L239 246"></path>
+<circle cx="236" cy="216" fill="#f3e7ff" r="30"></circle>
+<path d="M222 216 L232 226 L251 204" stroke-width="3"></path>
+<circle cx="122" cy="150" fill="#fff" r="36"></circle>
+<path d="M102 140 C 104 130, 112 123, 122 121"></path>
+<path d="M96 177 L66 207" stroke-width="7"></path>
+<path d="M284 196 L296 190 M288 214 L302 214 M284 232 L296 238"></path>
+</svg>
+</div>
+</section>
+<section aria-labelledby="tasks-title" style="max-width: 1200px; margin: 0 auto; padding: 0 24px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-7);">
+<h2 id="tasks-title" style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h5-size); line-height: 1.25; color: #000;">What do you want to do?</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: var(--space-6);">
+<a href="#/search" style="color: #000; text-decoration: none; display: block;">
+<div class="card card-panel card-i" style="border-radius:var(--radius-3);padding:var(--space-7);height: 100%">
+<div style="display: flex; flex-direction: column; gap: var(--space-4);">
+<svg aria-hidden="true" fill="none" height="64" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 64 64" width="64">
+<path d="M12 6 L36 5.5 L46 15 L46.5 54 L12.5 54.5 Z" fill="#fff"></path>
+<path d="M36 5.5 L36.5 15.5 L46 15"></path>
+<path d="M18 20 L30 19.6 M18 27 L32 26.6 M18 34 L26 33.8"></path>
+<circle cx="40" cy="40" fill="#fff" r="10"></circle>
+<path d="M47.5 47.5 L57 57" stroke-width="4"></path>
+</svg>
+<span style="font-family: var(--font-serif); font-weight: 700; font-size: var(--h7-size); line-height: 30px;">Find a notice</span>
+<span style="font-size: var(--b2-size); line-height: var(--b2-lh);">Search by title, ministry, date or keyword.</span>
+</div>
+</div>
+</a>
+<a href="#/laws" style="color: #000; text-decoration: none; display: block;">
+<div class="card card-panel card-i" style="border-radius:var(--radius-3);padding:var(--space-7);height: 100%">
+<div style="display: flex; flex-direction: column; gap: var(--space-4);">
+<svg aria-hidden="true" fill="none" height="64" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 64 64" width="64">
+<path d="M32 16 C 24 10, 14 10, 6 12.5 L6.5 50 C 15 47.5, 24 48, 32 54 C 40 48, 49 47.5, 57.5 50 L58 12.5 C 50 10, 40 10, 32 16 Z" fill="#fff"></path>
+<path d="M32 16 L32 53"></path>
+<path d="M12 22 C 17 21, 22 21, 26 23 M12 30 C 17 29, 22 29, 26 31 M38 23 C 42 21, 47 21, 52 22 M38 31 C 42 29, 47 29, 52 30"></path>
+</svg>
+<span style="font-family: var(--font-serif); font-weight: 700; font-size: var(--h7-size); line-height: 30px;">Browse laws</span>
+<span style="font-size: var(--b2-size); line-height: var(--b2-lh);">Central and state laws, ordinances and the Constitution.</span>
+</div>
+</div>
+</a>
+<a href="#/verify" style="color: #000; text-decoration: none; display: block;">
+<div class="card card-panel card-i" style="border-radius:var(--radius-3);padding:var(--space-7);height: 100%">
+<div style="display: flex; flex-direction: column; gap: var(--space-4);">
+<svg aria-hidden="true" fill="none" height="64" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 64 64" width="64">
+<path d="M22 42 L17 58 L24 54 L28 60 L31 46 M42 42 L47 58 L40 54 L36 60 L33 46"></path>
+<circle cx="32" cy="27" fill="#fff" r="19"></circle>
+<path d="M24 27 L30 33 L41 20" stroke-width="3"></path>
+</svg>
+<span style="font-family: var(--font-serif); font-weight: 700; font-size: var(--h7-size); line-height: 30px;">Verify a document</span>
+<span style="font-size: var(--b2-size); line-height: var(--b2-lh);">Check that a copy is real and unchanged.</span>
+</div>
+</div>
+</a>
+<a href="#/publish" style="color: #000; text-decoration: none; display: block;">
+<div class="card card-panel card-i" style="border-radius:var(--radius-3);padding:var(--space-7);height: 100%">
+<div style="display: flex; flex-direction: column; gap: var(--space-4);">
+<svg aria-hidden="true" fill="none" height="64" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 64 64" width="64">
+<path d="M32 58 L17 34 C 17 24, 24 13, 32 6 C 40 13, 47 24, 47 34 Z" fill="#fff"></path>
+<path d="M32 58 L32 38"></path>
+<circle cx="32" cy="33" r="4"></circle>
+<path d="M8 60 C 14 56, 18 62, 24 59"></path>
+</svg>
+<span style="font-family: var(--font-serif); font-weight: 700; font-size: var(--h7-size); line-height: 30px;">Publish a notice</span>
+<span style="font-size: var(--b2-size); line-height: var(--b2-lh);">For ministries and departments. Sign in to e-Publish.</span>
+</div>
+</div>
+</a>
+</div>
+</section>
+<section aria-labelledby="latest-title" style="max-width: 1200px; margin: 0 auto; padding: 0 24px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-6);">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-3) var(--space-6);">
+<div style="display: flex; flex-direction: column; gap: var(--space-2);">
+<h2 id="latest-title" style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h5-size); line-height: 1.25; color: #000;">Latest notices</h2>
+<p style="margin: 0; font-size: var(--b2-size); line-height: var(--b2-lh);">Every notice is digitally signed.</p>
+</div>
+<a href="#/search" style="font-size: var(--b2-size); line-height: var(--b2-lh); font-weight: 500; padding: 10px 0;">See all notices</a>
+</div>
+<div style="overflow-x: auto;">
+<table class="t" style="min-width: 720px; font-size: var(--b2-size); line-height: var(--b2-lh);">
+<thead>
+<tr>
+<th scope="col" style="width: 14%; text-align: left; font-weight: 600; padding: 12px 16px 12px 0; border-bottom: 2px solid #000;">Date</th>
+<th scope="col" style="width: 46%; text-align: left; font-weight: 600; padding: 12px 16px; border-bottom: 2px solid #000;">Notice</th>
+<th scope="col" style="width: 24%; text-align: left; font-weight: 600; padding: 12px 16px; border-bottom: 2px solid #000;">Ministry or department</th>
+<th scope="col" style="width: 16%; text-align: left; font-weight: 600; padding: 12px 0 12px 16px; border-bottom: 2px solid #000;">Read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 20px 16px 20px 0; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;">[DD Mon 2026]</td>
+<th scope="row" style="padding: 20px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); text-align: left; font-weight: 400; vertical-align: top;"><div style="display: flex; flex-direction: column; gap: 2px;"><a href="#/notice" style="font-weight: 600;">The [Name of Act], 2026</a><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">Extraordinary · Part II, Section 1</span></div></th>
+<td style="padding: 20px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;">Ministry of Law and Justice</td>
+<td style="padding: 20px 0 20px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;"><div style="display: flex; gap: var(--space-3);"><a href="#/notice">HTML</a><a href="#">PDF</a><a href="#">BNL</a></div></td>
+</tr>
+<tr>
+<td style="padding: 20px 16px 20px 0; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;">[DD Mon 2026]</td>
+<th scope="row" style="padding: 20px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); text-align: left; font-weight: 400; vertical-align: top;"><div style="display: flex; flex-direction: column; gap: 2px;"><a href="#/notice" style="font-weight: 600;">[Post name] Recruitment Rules, 2026</a><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">Extraordinary · Part II, Section 3(i)</span></div></th>
+<td style="padding: 20px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;">[Ministry of …]</td>
+<td style="padding: 20px 0 20px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;"><div style="display: flex; gap: var(--space-3);"><a href="#/notice">HTML</a><a href="#">PDF</a><a href="#">BNL</a></div></td>
+</tr>
+<tr>
+<td style="padding: 20px 16px 20px 0; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;">[DD Mon 2026]</td>
+<th scope="row" style="padding: 20px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); text-align: left; font-weight: 400; vertical-align: top;"><div style="display: flex; flex-direction: column; gap: 2px;"><a href="#/notice" style="font-weight: 600;">Appointment of [Name] as [Post]</a><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">Ordinary · Part I, Section 2</span></div></th>
+<td style="padding: 20px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;">[Ministry of …]</td>
+<td style="padding: 20px 0 20px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;"><div style="display: flex; gap: var(--space-3);"><a href="#/notice">HTML</a><a href="#">PDF</a><a href="#">BNL</a></div></td>
+</tr>
+<tr>
+<td style="padding: 20px 16px 20px 0; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;">[DD Mon 2026]</td>
+<th scope="row" style="padding: 20px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); text-align: left; font-weight: 400; vertical-align: top;"><div style="display: flex; flex-direction: column; gap: 2px;"><a href="#/notice" style="font-weight: 600;">Order under the [Name of Act]</a><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">Extraordinary · Part II, Section 3(ii)</span></div></th>
+<td style="padding: 20px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;">[Ministry of …]</td>
+<td style="padding: 20px 0 20px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;"><div style="display: flex; gap: var(--space-3);"><a href="#/notice">HTML</a><a href="#">PDF</a><a href="#">BNL</a></div></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="how-title" style="background: var(--violet-surface);">
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-8);">
+<div style="display: flex; flex-direction: column; gap: var(--space-2); max-width: 640px;">
+<h2 id="how-title" style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h5-size); line-height: 1.25; color: #000;">How a notice reaches you</h2>
+<p style="margin: 0; font-size: var(--b1-size); line-height: var(--b1-lh);">Four steps. Each one leaves a record you can check.</p>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: var(--space-8) var(--space-6);">
+<li style="display: flex; flex-direction: column; gap: var(--space-3);">
+<div style="width: 72px; height: 72px; border-radius: var(--radius-2); background: #fff; display: flex; align-items: center; justify-content: center;">
+<svg aria-hidden="true" fill="none" height="48" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 48 48" width="48">
+<path d="M8 6 L28 5.5 L36 13 L36.5 42 L8.5 42.5 Z" fill="#fff"></path>
+<path d="M14 16 L26 15.7 M14 22 L28 21.7 M14 28 L22 27.8"></path>
+<path d="M30 40 L44 22 L47 25 L33 43 L29 44.5 Z" fill="#fff"></path>
+</svg>
+</div>
+<span style="font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase;">Step 1</span>
+<h3 style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h7-size); line-height: 30px;">Drafted</h3>
+<p style="margin: 0; font-size: var(--b2-size); line-height: var(--b2-lh);">A ministry writes the notice in Bharat Niti Lipi (BNL), a format that people and computers can read.</p>
+</li>
+<li style="display: flex; flex-direction: column; gap: var(--space-3);">
+<div style="width: 72px; height: 72px; border-radius: var(--radius-2); background: #fff; display: flex; align-items: center; justify-content: center;">
+<svg aria-hidden="true" fill="none" height="48" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 48 48" width="48">
+<path d="M5 32 C 9 20, 15 14, 16 22 C 17 30, 11 38, 15 36 C 21 33, 23 22, 27 24 C 31 26, 27 34, 31 33 C 35 32, 37 27, 43 28"></path>
+<path d="M6 41 L42 40"></path>
+</svg>
+</div>
+<span style="font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase;">Step 2</span>
+<h3 style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h7-size); line-height: 30px;">Signed</h3>
+<p style="margin: 0; font-size: var(--b2-size); line-height: var(--b2-lh);">The Legal Publication Officer reviews it. The ministry and the authorising office sign it digitally.</p>
+</li>
+<li style="display: flex; flex-direction: column; gap: var(--space-3);">
+<div style="width: 72px; height: 72px; border-radius: var(--radius-2); background: #fff; display: flex; align-items: center; justify-content: center;">
+<svg aria-hidden="true" fill="none" height="48" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 48 48" width="48">
+<path d="M6 18 L24 7 L42 18 Z" fill="#fff"></path>
+<path d="M8 21 L40 21 M11 24 L11 37 M19 24 L19 37 M29 24 L29 37 M37 24 L37 37 M6 40 L42 40 M4 44 L44 44"></path>
+</svg>
+</div>
+<span style="font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase;">Step 3</span>
+<h3 style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h7-size); line-height: 30px;">Published</h3>
+<p style="margin: 0; font-size: var(--b2-size); line-height: var(--b2-lh);">It goes live here in three formats: a web page, a PDF with a signed QR code, and BNL.</p>
+</li>
+<li style="display: flex; flex-direction: column; gap: var(--space-3);">
+<div style="width: 72px; height: 72px; border-radius: var(--radius-2); background: #fff; display: flex; align-items: center; justify-content: center;">
+<svg aria-hidden="true" fill="none" height="48" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 48 48" width="48">
+<path d="M17 31 L14 43 L19 40 L22 44 L24 34 M31 31 L34 43 L29 40 L26 44 L24 34"></path>
+<circle cx="24" cy="20" fill="#fff" r="13"></circle>
+<path d="M18 20 L22 24 L30 15"></path>
+</svg>
+</div>
+<span style="font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase;">Step 4</span>
+<h3 style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h7-size); line-height: 30px;">Verified</h3>
+<p style="margin: 0; font-size: var(--b2-size); line-height: var(--b2-lh);">Anyone can check the signature: scan the QR code, use this website, or use eGazette on WhatsApp.</p>
+</li>
+</ol>
+</div>
+</section>
+</div><div class="page" data-route="search" data-title="Search" hidden="" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-9);">
+<div style="display: flex; flex-direction: column; gap: var(--space-6);">
+<h1 style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h3-size); line-height: 1.2; letter-spacing: var(--tracking-tight); color: #000;" tabindex="-1">Search the Gazette</h1>
+<form aria-label="Search the Gazette" role="search" style="margin: 0; display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-4); max-width: 900px;">
+<div style="flex: 1 1 320px; min-width: 0;">
+<div class="field"><label class="field-label" for="f-8">Search for</label><div class="field-box" style="height:52px"><input id="f-8" type="search" value="Recruitment rules"/></div></div>
+</div>
+<div style="flex: 1 1 200px; min-width: 0;">
+<div class="field"><label class="field-label" for="f-7">Keyword</label><div class="sel-wrap"><select id="f-7" style="height:52px"><option disabled="" selected="" value="">Select keyword</option><option>Acts</option><option>Appointment</option><option>Award</option><option>Bharat Ratna</option><option>Bills</option><option>Election</option><option>Indian Army</option><option>National</option><option>Ordinance</option><option>Padma Bhushan</option><option>Police</option><option>President</option><option>Prime Minister</option><option>Promotion</option><option>Recruitment Rules</option><option>Transfer</option></select><svg aria-hidden="true" class="sel-chev" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="14"><path d="m6 9 6 6 6-6"></path></svg></div></div>
+</div>
+<button class="btn btn-lg btn-secondary" type="submit">Search</button>
+</form>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-9) var(--space-10);">
+<form aria-labelledby="filter-title" style="flex: 1 1 260px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-7);">
+<h2 id="filter-title" style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h7-size); line-height: 30px; color: #000;">Filter results</h2>
+<fieldset style="margin: 0; padding: 0; border: none; display: flex; flex-direction: column; gap: var(--space-3);">
+<legend style="padding: 0; margin-bottom: var(--space-3); font-size: var(--b3-size); font-weight: 500;">Type of gazette</legend>
+<label style="display: flex; align-items: center; gap: var(--space-3); font-size: var(--b2-size); line-height: var(--b2-lh); min-height: 32px;"><input checked="" class="r" name="gtype" type="radio" value="all"/> All</label>
+<label style="display: flex; align-items: center; gap: var(--space-3); font-size: var(--b2-size); line-height: var(--b2-lh); min-height: 32px;"><input class="r" name="gtype" type="radio" value="ordinary"/> Ordinary</label>
+<label style="display: flex; align-items: center; gap: var(--space-3); font-size: var(--b2-size); line-height: var(--b2-lh); min-height: 32px;"><input class="r" name="gtype" type="radio" value="extraordinary"/> Extraordinary</label>
+</fieldset>
+<div class="field"><label class="field-label" for="f-6">Ministry or department</label><div class="sel-wrap"><select id="f-6" style="height:44px"><option disabled="" selected="" value="">All ministries</option><option>Ministry of Defence</option><option>Ministry of Finance</option><option>Ministry of Home Affairs</option><option>Ministry of Housing and Urban Affairs</option><option>Ministry of Law and Justice</option></select><svg aria-hidden="true" class="sel-chev" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="14"><path d="m6 9 6 6 6-6"></path></svg></div></div>
+<div style="display: flex; flex-direction: column; gap: var(--space-4);">
+<div class="field"><label class="field-label" for="f-5">From date</label><div class="field-box" style="height:44px"><input id="f-5" type="date"/></div></div>
+<div class="field"><label class="field-label" for="f-4">To date</label><div class="field-box" style="height:44px"><input id="f-4" type="date"/></div></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-3);">
+<button class="btn btn-md btn-secondary" type="submit">Apply</button>
+<button class="btn btn-md btn-ghost" type="reset">Clear filters</button>
+</div>
+</form>
+<section aria-labelledby="results-title" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-4);">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4);">
+<h2 id="results-title" role="status" style="margin: 0; font-size: var(--b1-size); line-height: var(--b1-lh); font-weight: 500;">[N] notices for “Recruitment rules”</h2>
+<div style="width: 220px; max-width: 100%;">
+<div class="field"><label class="field-label" for="f-3">Sort by</label><div class="sel-wrap"><select id="f-3" style="height:36px"><option disabled="" selected="" value="">Newest first</option><option>Newest first</option><option>Oldest first</option><option>Best match</option></select><svg aria-hidden="true" class="sel-chev" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="14"><path d="m6 9 6 6 6-6"></path></svg></div></div>
+</div>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column;">
+<li style="padding: 28px 0; border-bottom: 1px solid rgba(0,0,0,0.1); display: flex; flex-direction: column; gap: var(--space-2);">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4);">
+<span class="badge badge-success"><span aria-hidden="true" class="badge-dot"></span>Digitally signed</span>
+<span style="font-size: var(--b3-size); line-height: var(--b3-lh);">Extraordinary · Part II, Section 3(i)</span>
+</div>
+<h3 style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h7-size); line-height: 30px;"><a href="#/notice">[Post name] Recruitment Rules, 2026</a></h3>
+<p style="margin: 0; font-size: var(--b2-size); line-height: var(--b2-lh);">Ministry of [Name] · G.S.R. [No.](E) · [DD Mon 2026]</p>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-6); font-size: var(--b3-size); line-height: 28px; font-weight: 500;">
+<a href="#/notice">Read online</a><a href="#">Download PDF</a><a href="#">Download BNL</a><a href="#/verify">Verify</a>
+</div>
+</li>
+<li style="padding: 28px 0; border-bottom: 1px solid rgba(0,0,0,0.1); display: flex; flex-direction: column; gap: var(--space-2);">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4);">
+<span class="badge badge-success"><span aria-hidden="true" class="badge-dot"></span>Digitally signed</span>
+<span style="font-size: var(--b3-size); line-height: var(--b3-lh);">Extraordinary · Part II, Section 3(i)</span>
+</div>
+<h3 style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h7-size); line-height: 30px;"><a href="#/notice">[Post name] Recruitment (Amendment) Rules, 2026</a></h3>
+<p style="margin: 0; font-size: var(--b2-size); line-height: var(--b2-lh);">Ministry of [Name] · G.S.R. [No.](E) · [DD Mon 2026]</p>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-6); font-size: var(--b3-size); line-height: 28px; font-weight: 500;">
+<a href="#/notice">Read online</a><a href="#">Download PDF</a><a href="#">Download BNL</a><a href="#/verify">Verify</a>
+</div>
+</li>
+<li style="padding: 28px 0; border-bottom: 1px solid rgba(0,0,0,0.1); display: flex; flex-direction: column; gap: var(--space-2);">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4);">
+<span class="badge badge-success"><span aria-hidden="true" class="badge-dot"></span>Digitally signed</span>
+<span style="font-size: var(--b3-size); line-height: var(--b3-lh);">Ordinary · Part II, Section 3(i)</span>
+</div>
+<h3 style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h7-size); line-height: 30px;"><a href="#/notice">[Department] Group ‘B’ Posts Recruitment Rules, 2026</a></h3>
+<p style="margin: 0; font-size: var(--b2-size); line-height: var(--b2-lh);">Department of [Name] · G.S.R. [No.] · [DD Mon 2026]</p>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-6); font-size: var(--b3-size); line-height: 28px; font-weight: 500;">
+<a href="#/notice">Read online</a><a href="#">Download PDF</a><a href="#">Download BNL</a><a href="#/verify">Verify</a>
+</div>
+</li>
+<li style="padding: 28px 0; border-bottom: 1px solid rgba(0,0,0,0.1); display: flex; flex-direction: column; gap: var(--space-2);">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4);">
+<span class="badge badge-success"><span aria-hidden="true" class="badge-dot"></span>Digitally signed</span>
+<span style="font-size: var(--b3-size); line-height: var(--b3-lh);">Extraordinary · Part II, Section 3(i)</span>
+</div>
+<h3 style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h7-size); line-height: 30px;"><a href="#/notice">[Service name] Recruitment Rules, 2026</a></h3>
+<p style="margin: 0; font-size: var(--b2-size); line-height: var(--b2-lh);">Ministry of [Name] · G.S.R. [No.](E) · [DD Mon 2026]</p>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-6); font-size: var(--b3-size); line-height: 28px; font-weight: 500;">
+<a href="#/notice">Read online</a><a href="#">Download PDF</a><a href="#">Download BNL</a><a href="#/verify">Verify</a>
+</div>
+</li>
+</ol>
+<nav aria-label="Pages of results" style="padding-top: var(--space-6); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-size: var(--b2-size); font-weight: 500;">
+<a href="#" style="padding: 10px 12px;">Previous</a>
+<a aria-current="page" href="#" style="min-width: 44px; height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-full); background: var(--violet-surface); text-decoration: none;">1</a>
+<a href="#" style="min-width: 44px; height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center;">2</a>
+<a href="#" style="min-width: 44px; height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center;">3</a>
+<a href="#" style="padding: 10px 12px;">Next</a>
+</nav>
+</section>
+</div>
+</div><div class="page" data-route="notice" data-title="Notice" hidden="" style="max-width: 1200px; margin: 0 auto; padding: 40px 24px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-8);">
+<nav aria-label="Breadcrumb">
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2); font-size: var(--b3-size); line-height: 24px;">
+<li><a href="#/home">Home</a> /</li>
+<li><a href="#/search">Search</a> /</li>
+<li aria-current="page">[Post name] Recruitment Rules, 2026</li>
+</ol>
+</nav>
+<div style="display: flex; flex-direction: column; gap: var(--space-3);">
+<p style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase;">Extraordinary · Part II, Section 3(i)</p>
+<h1 style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h3-size); line-height: 1.2; letter-spacing: var(--tracking-tight); color: #000; text-wrap: balance;" tabindex="-1">[Post name] Recruitment Rules, 2026</h1>
+<p style="margin: 0; font-size: var(--b2-size); line-height: var(--b2-lh);">Ministry of [Name] · G.S.R. [No.](E) · Gazette ID CG-DL-E-[DDMMYYYY]-[No.] · Published [DD Mon 2026]</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-9);">
+<article aria-label="Text of the notice" style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-4);">
+<p style="margin: 0; font-size: var(--b3-size); line-height: var(--b3-lh);">Web page version, made from the signed BNL file.</p>
+<div class="card card-base" style="border-radius:var(--radius-3);padding:var(--space-9)">
+<div style="display: flex; flex-direction: column; gap: var(--space-4); font-family: var(--font-serif); font-size: 18px; line-height: 30px; color: #000;">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; padding-bottom: var(--space-4);">
+<p style="margin: 0; font-weight: 700; letter-spacing: var(--tracking-wide);">MINISTRY OF [NAME]</p>
+<p style="margin: 0; font-weight: 700;">NOTIFICATION</p>
+<p style="margin: 0;">New Delhi, the [DD Month, 2026]</p>
+</div>
+<p style="margin: 0;"><strong>G.S.R. [No.](E).</strong>—In exercise of the powers conferred by the proviso to article 309 of the Constitution, the President hereby makes the following rules, namely:—</p>
+<p style="margin: 0;"><strong>1. Short title and commencement.</strong>—(1) These rules may be called the [Post name] Recruitment Rules, 2026.</p>
+<p style="margin: 0;">(2) They shall come into force on the date of their publication in the Official Gazette.</p>
+<p style="margin: 0;"><strong>2. [Heading of rule].</strong>—[Text of rule.]</p>
+<p style="margin: 0;"><strong>3. [Heading of rule].</strong>—[Text of rule.]</p>
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 0; padding-top: var(--space-4); text-align: right;">
+<p style="margin: 0;">[F. No. …]</p>
+<p style="margin: 0;">[Name of officer]</p>
+<p style="margin: 0;">[Designation]</p>
+</div>
+</div>
+</div>
+</article>
+<aside aria-label="Proof and downloads" style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-6);">
+<section aria-labelledby="proof-title">
+<div class="card card-panel" style="border-radius:var(--radius-3);padding:var(--space-7)">
+<div style="display: flex; flex-direction: column; gap: var(--space-4);">
+<span class="badge badge-success"><span aria-hidden="true" class="badge-dot"></span>Digitally signed</span>
+<h2 id="proof-title" style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h7-size); line-height: 30px;">This copy is real</h2>
+<p style="margin: 0; font-size: var(--b2-size); line-height: var(--b2-lh);">It matches the signed original in the Gazette.</p>
+<dl style="margin: 0; display: flex; flex-direction: column; gap: var(--space-3); font-size: var(--b3-size); line-height: var(--b3-lh);">
+<div><dt style="font-weight: 600;">Signed by</dt><dd style="margin: 0;">[Name], [Department]</dd></div>
+<div><dt style="font-weight: 600;">Assent by</dt><dd style="margin: 0;">[Authorising office]</dd></div>
+<div><dt style="font-weight: 600;">Reviewed by</dt><dd style="margin: 0;">Legal Publication Officer</dd></div>
+<div><dt style="font-weight: 600;">Signed on</dt><dd style="margin: 0;">[DD Mon 2026, HH:MM IST]</dd></div>
+</dl>
+<div style="display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4); background: #fff; border-radius: var(--radius-2);">
+<svg aria-label="QR code" fill="none" height="64" role="img" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" style="flex-shrink: 0;" viewbox="0 0 64 64" width="64">
+<path d="M6 6 L24 6 L24 24 L6 24 Z M40 6 L58 6 L58 24 L40 24 Z M6 40 L24 40 L24 58 L6 58 Z"></path>
+<path d="M12 12 L18 12 L18 18 L12 18 Z M46 12 L52 12 L52 18 L46 18 Z M12 46 L18 46 L18 52 L12 52 Z" fill="#000"></path>
+<path d="M31 8 L33 8 M30 15 L35 15 M32 22 L32 30 M40 32 L46 32 M52 31 L58 31 M31 40 L36 40 M44 40 L44 46 M50 42 L58 42 M38 52 L46 52 M52 50 L52 58 M31 50 L31 58 M8 32 L18 32"></path>
+</svg>
+<p style="margin: 0; font-size: var(--b3-size); line-height: var(--b3-lh);">Printed copy? Scan the QR code on the PDF to check it.</p>
+</div>
+<a class="btn btn-md btn-inverse" href="#/verify">Verify another copy</a>
+</div>
+</div>
+</section>
+<section aria-labelledby="dl-title">
+<div class="card card-base" style="border-radius:var(--radius-3);padding:var(--space-7)">
+<div style="display: flex; flex-direction: column; gap: var(--space-4);">
+<h2 id="dl-title" style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h7-size); line-height: 30px;">Download</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--space-4);">
+<li style="display: flex; flex-direction: column; gap: 2px;"><a href="#" style="font-size: var(--b2-size); line-height: var(--b2-lh); font-weight: 600;">PDF with signed QR code</a><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">For printing and sharing.</span></li>
+<li style="display: flex; flex-direction: column; gap: 2px;"><a href="#" style="font-size: var(--b2-size); line-height: var(--b2-lh); font-weight: 600;">BNL file</a><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">Machine-readable, for software and research.</span></li>
+</ul>
+</div>
+</div>
+</section>
+<section aria-labelledby="rec-title">
+<div class="card card-base" style="border-radius:var(--radius-3);padding:var(--space-7)">
+<div style="display: flex; flex-direction: column; gap: var(--space-4);">
+<h2 id="rec-title" style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h7-size); line-height: 30px;">Record</h2>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--space-4);">
+<li style="display: flex; gap: var(--space-3);"><span aria-hidden="true" style="width: 12px; height: 12px; margin-top: 5px; border-radius: 50%; border: 2px solid #000; box-sizing: border-box; flex-shrink: 0;"></span><span style="display: flex; flex-direction: column;"><span style="font-size: var(--b2-size); line-height: var(--b2-lh); font-weight: 500;">Drafted in BNL</span><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">[DD Mon 2026]</span></span></li>
+<li style="display: flex; gap: var(--space-3);"><span aria-hidden="true" style="width: 12px; height: 12px; margin-top: 5px; border-radius: 50%; border: 2px solid #000; box-sizing: border-box; flex-shrink: 0;"></span><span style="display: flex; flex-direction: column;"><span style="font-size: var(--b2-size); line-height: var(--b2-lh); font-weight: 500;">Reviewed by Legal Publication Officer</span><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">[DD Mon 2026]</span></span></li>
+<li style="display: flex; gap: var(--space-3);"><span aria-hidden="true" style="width: 12px; height: 12px; margin-top: 5px; border-radius: 50%; border: 2px solid #000; box-sizing: border-box; flex-shrink: 0;"></span><span style="display: flex; flex-direction: column;"><span style="font-size: var(--b2-size); line-height: var(--b2-lh); font-weight: 500;">Signed by department and authoriser</span><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">[DD Mon 2026]</span></span></li>
+<li style="display: flex; gap: var(--space-3);"><span aria-hidden="true" style="width: 12px; height: 12px; margin-top: 5px; border-radius: 50%; background: #000; flex-shrink: 0;"></span><span style="display: flex; flex-direction: column;"><span style="font-size: var(--b2-size); line-height: var(--b2-lh); font-weight: 500;">Published on eGazette</span><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">[DD Mon 2026]</span></span></li>
+</ol>
+</div>
+</div>
+</section>
+</aside>
+</div>
+</div><div class="page" data-route="laws" data-title="Browse laws" hidden="" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-10);">
+<div style="display: flex; flex-direction: column; gap: var(--space-4); max-width: 720px;">
+<h1 style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h3-size); line-height: 1.2; letter-spacing: var(--tracking-tight); color: #000;" tabindex="-1">Browse laws</h1>
+<p style="margin: 0; font-size: var(--b1-size); line-height: var(--b1-lh);">Central and state laws, ordinances, regulations and the Constitution. These collections open on India Code (indiacode.gov.in) in a new tab.</p>
+<nav aria-label="On this page" style="display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); font-size: var(--b2-size); font-weight: 500; padding-top: var(--space-2);">
+<a href="#central" style="padding: 8px 0;">Central</a>
+<a href="#states" style="padding: 8px 0;">State laws</a>
+<a href="#uts" style="padding: 8px 0;">Union territory laws</a>
+<a href="#other" style="padding: 8px 0;">Other laws</a>
+</nav>
+</div>
+<section aria-labelledby="central-title" id="central" style="display: flex; flex-direction: column; gap: var(--space-6);">
+<h2 id="central-title" style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h5-size); line-height: 1.25; color: #000;">Central</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: var(--space-6);">
+<a href="https://indiacode.gov.in/collections/69a0c1fb-7b22-4481-b16a-1dc59b5d02e6?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="color: #000; text-decoration: none; display: block;" target="_blank">
+<div class="card card-panel card-i" style="border-radius:var(--radius-3);padding:var(--space-7);height: 100%">
+<div style="display: flex; flex-direction: column; gap: var(--space-3);">
+<svg aria-hidden="true" fill="none" height="56" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 64 64" width="56">
+<path d="M32 16 C 24 10, 14 10, 6 12.5 L6.5 50 C 15 47.5, 24 48, 32 54 C 40 48, 49 47.5, 57.5 50 L58 12.5 C 50 10, 40 10, 32 16 Z" fill="#fff"></path>
+<path d="M32 16 L32 53"></path>
+<path d="M12 22 C 17 21, 22 21, 26 23 M12 30 C 17 29, 22 29, 26 31 M38 23 C 42 21, 47 21, 52 22 M38 31 C 42 29, 47 29, 52 30"></path>
+</svg>
+<span style="font-family: var(--font-serif); font-weight: 700; font-size: var(--h7-size); line-height: 30px;">Central laws</span>
+<span style="font-size: var(--b2-size); line-height: var(--b2-lh);">Acts passed by Parliament.</span>
+</div>
+</div>
+</a>
+<a href="https://indiacode.gov.in/collections/7995193c-db7f-42b5-9ed4-0f7b816bedc4?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="color: #000; text-decoration: none; display: block;" target="_blank">
+<div class="card card-panel card-i" style="border-radius:var(--radius-3);padding:var(--space-7);height: 100%">
+<div style="display: flex; flex-direction: column; gap: var(--space-3);">
+<svg aria-hidden="true" fill="none" height="56" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 64 64" width="56">
+<path d="M14 8 C 8 8, 8 16, 14 16 L14 52 C 14 58, 22 58, 22 52 L52 52 L52 14 C 52 10, 50 8, 46 8 Z" fill="#fff"></path>
+<path d="M14 16 L20 16"></path>
+<path d="M22 20 L44 19.5 M22 27 L44 26.6 M22 34 L36 33.8"></path>
+<circle cx="40" cy="43" fill="#f3e7ff" r="6"></circle>
+</svg>
+<span style="font-family: var(--font-serif); font-weight: 700; font-size: var(--h7-size); line-height: 30px;">Central ordinances</span>
+<span style="font-size: var(--b2-size); line-height: var(--b2-lh);">Ordinances made by the President.</span>
+</div>
+</div>
+</a>
+<a href="https://indiacode.gov.in/collections/dd158185-cc14-43f3-baf7-d94e79f34da6?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="color: #000; text-decoration: none; display: block;" target="_blank">
+<div class="card card-panel card-i" style="border-radius:var(--radius-3);padding:var(--space-7);height: 100%">
+<div style="display: flex; flex-direction: column; gap: var(--space-3);">
+<svg aria-hidden="true" fill="none" height="56" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 64 64" width="56">
+<path d="M20 6 L52 6.5 L52 42 L20 42 Z" fill="#fff"></path>
+<path d="M14 13 L14 50 L46 50"></path>
+<path d="M8 20 L8 57 L40 57.5"></path>
+<path d="M27 16 L45 15.6 M27 23 L45 22.7 M27 30 L38 29.8"></path>
+</svg>
+<span style="font-family: var(--font-serif); font-weight: 700; font-size: var(--h7-size); line-height: 30px;">Regulations (Article 240)</span>
+<span style="font-size: var(--b2-size); line-height: var(--b2-lh);">Regulations the President makes for some union territories.</span>
+</div>
+</div>
+</a>
+<a href="https://indiacode.gov.in/document-grid/d5475e8d-1998-4ac8-8694-82f941074bb7" rel="noopener" style="color: #000; text-decoration: none; display: block;" target="_blank">
+<div class="card card-panel card-i" style="border-radius:var(--radius-3);padding:var(--space-7);height: 100%">
+<div style="display: flex; flex-direction: column; gap: var(--space-3);">
+<svg aria-hidden="true" fill="none" height="56" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 64 64" width="56">
+<path d="M8 22 L32 8 L56 22 Z" fill="#fff"></path>
+<path d="M10 26 L54 26 M15 30 L15 48 M26 30 L26 48 M38 30 L38 48 M49 30 L49 48 M8 52 L56 52 M5 57 L59 57"></path>
+</svg>
+<span style="font-family: var(--font-serif); font-weight: 700; font-size: var(--h7-size); line-height: 30px;">Constitution of India</span>
+<span style="font-size: var(--b2-size); line-height: var(--b2-lh);">The full text, with amendments.</span>
+</div>
+</div>
+</a>
+</div>
+</section>
+<section aria-labelledby="states-title" id="states" style="display: flex; flex-direction: column; gap: var(--space-5);">
+<h2 id="states-title" style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h5-size); line-height: 1.25; color: #000;">State laws</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 0 var(--space-6); font-size: var(--b2-size); line-height: var(--b2-lh);">
+<li style="border-bottom: 1px solid rgba(0,0,0,0.1);"><a href="https://indiacode.gov.in/collections/42473c6a-4519-4ba0-b3cf-48c944e4df4d?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="display: block; padding: 12px 0;" target="_blank">Andhra Pradesh</a></li>
+<li style="border-bottom: 1px solid rgba(0,0,0,0.1);"><a href="https://indiacode.gov.in/collections/d548c06e-8a96-4218-9549-19ea4ed147fb?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="display: block; padding: 12px 0;" target="_blank">Arunachal Pradesh</a></li>
+<li style="border-bottom: 1px solid rgba(0,0,0,0.1);"><a href="https://indiacode.gov.in/collections/fd57fc24-15ff-463b-815d-42aaef0ebfbb?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="display: block; padding: 12px 0;" target="_blank">Assam</a></li>
+<li style="border-bottom: 1px solid rgba(0,0,0,0.1);"><a href="https://indiacode.gov.in/collections/393e3d1f-99f7-4561-b80e-5230aac18403?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="display: block; padding: 12px 0;" target="_blank">Bihar</a></li>
+<li style="border-bottom: 1px solid rgba(0,0,0,0.1);"><a href="https://indiacode.gov.in/collections/24bd1bfe-0436-471f-8450-66eb66150c6b?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="display: block; padding: 12px 0;" target="_blank">Chhattisgarh</a></li>
+<li style="border-bottom: 1px solid rgba(0,0,0,0.1);"><a href="https://indiacode.gov.in/collections/c2a07a3c-ea2e-4041-ac66-df0760fbd3e8?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="display: block; padding: 12px 0;" target="_blank">Goa</a></li>
+<li style="border-bottom: 1px solid rgba(0,0,0,0.1);"><a href="https://indiacode.gov.in/collections/3462be4c-8ad3-4e62-b346-5ada678cb832?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="display: block; padding: 12px 0;" target="_blank">Gujarat</a></li>
+<li style="border-bottom: 1px solid rgba(0,0,0,0.1);"><a href="https://indiacode.gov.in/collections/9903d06c-ff3b-4467-b463-3ad5dbfe200d?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="display: block; padding: 12px 0;" target="_blank">Haryana</a></li>
+<li style="border-bottom: 1px solid rgba(0,0,0,0.1);"><a href="https://indiacode.gov.in/collections/f086eea6-73be-425f-a857-ee690fdd7cdb?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="display: block; padding: 12px 0;" target="_blank">Himachal Pradesh</a></li>
+<li style="border-bottom: 1px solid rgba(0,0,0,0.1);"><a href="https://indiacode.gov.in/collections/bd4ae9d1-725e-445f-be29-d2ba9756e2f3?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="display: block; padding: 12px 0;" target="_blank">Jharkhand</a></li>
+<li style="border-bottom: 1px solid rgba(0,0,0,0.1);"><a href="https://indiacode.gov.in/collections/960261cd-2b69-4ed0-916f-c52423f1253d?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="display: block; padding: 12px 0;" target="_blank">Karnataka</a></li>
+<li style="border-bottom: 1px solid rgba(0,0,0,0.1);"><a href="https://indiacode.gov.in/collections/f7de458a-b3c8-485c-9701-a92cd6f8d05d?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="display: block; padding: 12px 0;" target="_blank">Kerala</a></li>
+<li style="border-bottom: 1px solid rgba(0,0,0,0.1);"><a href="https://indiacode.gov.in/collections/a49dac57-a4c2-4f8c-9f2d-8d97234abd84?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="display: block; padding: 12px 0;" target="_blank">Madhya Pradesh</a></li>
+<li style="border-bottom: 1px solid rgba(0,0,0,0.1);"><a href="https://indiacode.gov.in/collections/829fe264-6afa-4d1f-a0fa-ceb3f4d15477?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="display: block; padding: 12px 0;" target="_blank">Maharashtra</a></li>
+<li style="border-bottom: 1px solid rgba(0,0,0,0.1);"><a href="https://indiacode.gov.in/collections/3a89c229-5d3f-487d-ad18-66810487d574?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="display: block; padding: 12px 0;" target="_blank">Manipur</a></li>
+<li style="border-bottom: 1px solid rgba(0,0,0,0.1);"><a href="https://indiacode.gov.in/collections/abbe897c-4569-450a-944f-9c85d0d2df4d?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="display: block; padding: 12px 0;" target="_blank">Meghalaya</a></li>
+<li style="border-bottom: 1px solid rgba(0,0,0,0.1);"><a href="https://indiacode.gov.in/collections/968a74cb-3576-4274-8696-1e44dfaa2782?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="display: block; padding: 12px 0;" target="_blank">Mizoram</a></li>
+<li style="border-bottom: 1px solid rgba(0,0,0,0.1);"><a href="https://indiacode.gov.in/collections/8d828482-977c-46fe-9a89-e302b236bc34?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="display: block; padding: 12px 0;" target="_blank">Nagaland</a></li>
+<li style="border-bottom: 1px solid rgba(0,0,0,0.1);"><a href="https://indiacode.gov.in/collections/e90d7d35-bc7b-4919-bcfc-a5c598e70333?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="display: block; padding: 12px 0;" target="_blank">Odisha</a></li>
+<li style="border-bottom: 1px solid rgba(0,0,0,0.1);"><a href="https://indiacode.gov.in/collections/5aa32dfd-bf0a-4ff2-b610-8c4c7ea2c68b?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="display: block; padding: 12px 0;" target="_blank">Punjab</a></li>
+<li style="border-bottom: 1px solid rgba(0,0,0,0.1);"><a href="https://indiacode.gov.in/collections/0467f6df-ce14-4899-be3a-3e34af983728?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="display: block; padding: 12px 0;" target="_blank">Rajasthan</a></li>
+<li style="border-bottom: 1px solid rgba(0,0,0,0.1);"><a href="https://indiacode.gov.in/collections/f3278e66-0877-4994-9b40-85e707ef32d1?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="display: block; padding: 12px 0;" target="_blank">Sikkim</a></li>
+<li style="border-bottom: 1px solid rgba(0,0,0,0.1);"><a href="https://indiacode.gov.in/collections/07e8cfc0-8e72-4f42-bbac-5dd79d56e1aa?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="display: block; padding: 12px 0;" target="_blank">Tamil Nadu</a></li>
+<li style="border-bottom: 1px solid rgba(0,0,0,0.1);"><a href="https://indiacode.gov.in/collections/054717c0-5b42-4260-905b-1549c82885af?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="display: block; padding: 12px 0;" target="_blank">Telangana</a></li>
+<li style="border-bottom: 1px solid rgba(0,0,0,0.1);"><a href="https://indiacode.gov.in/collections/e3ccc3b5-59d8-484b-87c5-a0ba5a5f0293?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="display: block; padding: 12px 0;" target="_blank">Tripura</a></li>
+<li style="border-bottom: 1px solid rgba(0,0,0,0.1);"><a href="https://indiacode.gov.in/collections/2f024a57-64fd-40c0-b2d0-ec0fa87200d1?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="display: block; padding: 12px 0;" target="_blank">Uttar Pradesh</a></li>
+<li style="border-bottom: 1px solid rgba(0,0,0,0.1);"><a href="https://indiacode.gov.in/collections/49260583-8718-46b3-a602-578081256c3e?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="display: block; padding: 12px 0;" target="_blank">Uttarakhand</a></li>
+<li style="border-bottom: 1px solid rgba(0,0,0,0.1);"><a href="https://indiacode.gov.in/collections/b3859ed1-00f9-4a80-9c81-950b7402a953?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="display: block; padding: 12px 0;" target="_blank">West Bengal</a></li>
+</ul>
+</section>
+<section aria-labelledby="uts-title" id="uts" style="display: flex; flex-direction: column; gap: var(--space-5);">
+<h2 id="uts-title" style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h5-size); line-height: 1.25; color: #000;">Union territory laws</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 0 var(--space-6); font-size: var(--b2-size); line-height: var(--b2-lh);">
+<li style="border-bottom: 1px solid rgba(0,0,0,0.1);"><a href="https://indiacode.gov.in/collections/86d0a325-91b4-495d-adee-2ab352e43dab?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="display: block; padding: 12px 0;" target="_blank">Andaman and Nicobar Islands</a></li>
+<li style="border-bottom: 1px solid rgba(0,0,0,0.1);"><a href="https://indiacode.gov.in/collections/52e82145-f958-466c-ac43-81e5666b016f?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="display: block; padding: 12px 0;" target="_blank">Chandigarh</a></li>
+<li style="border-bottom: 1px solid rgba(0,0,0,0.1);"><a href="https://indiacode.gov.in/collections/15a36246-53e9-4a6e-8ea7-18d5251b5084?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="display: block; padding: 12px 0;" target="_blank">Dadra and Nagar Haveli and Daman and Diu</a></li>
+<li style="border-bottom: 1px solid rgba(0,0,0,0.1);"><a href="https://indiacode.gov.in/collections/fab45c37-d2d4-4719-818a-b6358754e5a4?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="display: block; padding: 12px 0;" target="_blank">Delhi</a></li>
+<li style="border-bottom: 1px solid rgba(0,0,0,0.1);"><a href="https://indiacode.gov.in/collections/69319435-db60-4e4e-890c-cec006f27790?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="display: block; padding: 12px 0;" target="_blank">Jammu and Kashmir</a></li>
+<li style="border-bottom: 1px solid rgba(0,0,0,0.1);"><a href="https://indiacode.gov.in/collections/e74fad3a-da14-4b06-96eb-6b36c371ca7e?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="display: block; padding: 12px 0;" target="_blank">Ladakh</a></li>
+<li style="border-bottom: 1px solid rgba(0,0,0,0.1);"><a href="https://indiacode.gov.in/collections/f67f62d5-96c2-4e4e-8b85-784802b0b974?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="display: block; padding: 12px 0;" target="_blank">Lakshadweep</a></li>
+<li style="border-bottom: 1px solid rgba(0,0,0,0.1);"><a href="https://indiacode.gov.in/collections/c07ee7a6-a75f-47d7-bb96-1716976540d4?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="display: block; padding: 12px 0;" target="_blank">Puducherry</a></li>
+</ul>
+</section>
+<section aria-labelledby="other-title" id="other" style="display: flex; flex-direction: column; gap: var(--space-5);">
+<h2 id="other-title" style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h5-size); line-height: 1.25; color: #000;">Other laws</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: var(--space-6);">
+<li style="display: flex; flex-direction: column; gap: var(--space-1);"><a href="https://indiacode.gov.in/collections/51639377-cbe3-4c6d-91bb-7823ed0ecd14?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="font-size: var(--b1-size); line-height: 32px; font-weight: 600;" target="_blank">Repeal laws</a><span style="font-size: var(--b2-size); line-height: var(--b2-lh);">Acts that repeal other Acts.</span></li>
+<li style="display: flex; flex-direction: column; gap: var(--space-1);"><a href="https://indiacode.gov.in/collections/07be89ff-3dd8-4f89-b48e-474dbeb0d5fe?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="font-size: var(--b1-size); line-height: 32px; font-weight: 600;" target="_blank">Spent laws</a><span style="font-size: var(--b2-size); line-height: var(--b2-lh);">Acts whose purpose is complete.</span></li>
+<li style="display: flex; flex-direction: column; gap: var(--space-1);"><a href="https://indiacode.gov.in/collections/0cd83ff0-bdab-463b-b322-d01f147ad474?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="font-size: var(--b1-size); line-height: 32px; font-weight: 600;" target="_blank">Acts not enforced</a><span style="font-size: var(--b2-size); line-height: var(--b2-lh);">Acts passed but not yet in force.</span></li>
+</ul>
+</section>
+</div><div class="page" data-route="verify" data-title="Verify a document" hidden="" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-10);">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-8);">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-4); max-width: 680px;">
+<h1 style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h3-size); line-height: 1.2; letter-spacing: var(--tracking-tight); color: #000;" tabindex="-1">Check if a document is real</h1>
+<p style="margin: 0; font-size: var(--b1-size); line-height: var(--b1-lh);">Every Gazette notice has a digital signature. Check any copy before you rely on it. It takes less than a minute.</p>
+</div>
+<svg aria-hidden="true" fill="none" height="180" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" style="flex-shrink: 0;" viewbox="0 0 220 180" width="220">
+<path d="M10 166 C 60 162, 120 169, 210 164"></path>
+<path d="M26 165 L22 152 M30 165 L32 148 M35 165 L42 154"></path>
+<path d="M92 120 L82 160 L95 152 L103 164 L108 128"></path>
+<path d="M128 120 L138 160 L125 152 L117 164 L112 128"></path>
+<circle cx="110" cy="80" fill="#f3e7ff" r="52"></circle>
+<circle cx="110" cy="80" fill="#fff" r="38"></circle>
+<path d="M92 80 L105 93 L130 66" stroke-width="3.5"></path>
+<path d="M176 52 L190 44 M180 76 L196 76 M176 100 L190 108"></path>
+</svg>
+</div>
+<section aria-labelledby="ways-title" style="display: flex; flex-direction: column; gap: var(--space-6);">
+<h2 id="ways-title" style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h5-size); line-height: 1.25; color: #000;">Choose a way to check</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: var(--space-6);">
+<div class="card card-panel" style="border-radius:var(--radius-3);padding:var(--space-7)">
+<div style="display: flex; flex-direction: column; gap: var(--space-4);">
+<svg aria-hidden="true" fill="none" height="64" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 64 64" width="64">
+<path d="M18 4 L44 4.5 C 47 4.5, 48 6, 48 9 L48 56 C 48 59, 46 60, 44 60 L18 59.5 C 15 59.5, 14 58, 14 55 L14 8 C 14 5.5, 15.5 4, 18 4 Z" fill="#fff"></path>
+<path d="M28 54 L34 54"></path>
+<path d="M21 14 L30 14 L30 23 L21 23 Z M33 14 L41 14 L41 23 L33 23 Z M21 27 L30 27 L30 36 L21 36 Z"></path>
+<path d="M34 28 L34 30 M38 28 L41 28 M34 34 L41 34 M24 40 L38 40"></path>
+</svg>
+<h3 style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h7-size); line-height: 30px;">Scan the QR code</h3>
+<p style="margin: 0; font-size: var(--b2-size); line-height: var(--b2-lh);">Point your phone camera at the QR code on the PDF. The result opens on this website.</p>
+</div>
+</div>
+<div class="card card-panel" style="border-radius:var(--radius-3);padding:var(--space-7)">
+<div style="display: flex; flex-direction: column; gap: var(--space-4); align-items: flex-start;">
+<svg aria-hidden="true" fill="none" height="64" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 64 64" width="64">
+<path d="M6 38 L6 56 L58 56.5 L58 38"></path>
+<path d="M6 38 L20 38 C 22 44, 42 44, 44 38 L58 38"></path>
+<path d="M32 32 L32 6 M22 15 L32 5 L42 15"></path>
+</svg>
+<h3 style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h7-size); line-height: 30px;">Upload a file</h3>
+<p style="margin: 0; font-size: var(--b2-size); line-height: var(--b2-lh);">Choose the PDF or BNL file you received. We check its digital signature.</p>
+<button class="btn btn-md btn-inverse" type="button">Choose file</button>
+</div>
+</div>
+<div class="card card-panel" style="border-radius:var(--radius-3);padding:var(--space-7)">
+<form aria-labelledby="id-title" style="margin: 0; display: flex; flex-direction: column; gap: var(--space-4); align-items: flex-start;">
+<svg aria-hidden="true" fill="none" height="64" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 64 64" width="64">
+<path d="M8 18 L44 17.5 L58 32 L44 46.5 L8 46 Z" fill="#fff"></path>
+<circle cx="46" cy="32" r="3"></circle>
+<path d="M16 26 L16 38 M22 26 L22 38 M22 26 C 32 26, 32 38, 22 38"></path>
+</svg>
+<h3 id="id-title" style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h7-size); line-height: 30px;">Enter the gazette ID</h3>
+<div style="width: 100%;">
+<div class="field"><label class="field-label" for="f-9">Gazette ID</label><div class="field-box" style="height:44px"><input aria-describedby="h-10" id="f-9" placeholder="CG-DL-E-…" type="text"/></div><span class="field-hint" id="h-10">It is printed at the top of the notice.</span></div>
+</div>
+<button class="btn btn-md btn-inverse" type="submit">Check</button>
+</form>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4) 0;">
+<svg aria-hidden="true" fill="none" height="48" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" style="flex-shrink: 0;" viewbox="0 0 48 48" width="48">
+<path d="M24 5 C 13 5, 5 13, 5 23 C 5 28, 7 32, 10 35 L7 44 L17 40 C 19 41, 21.5 41.5, 24 41.5 C 35 41.5, 43 33, 43 23 C 43 13, 35 5, 24 5 Z" fill="#f3e7ff"></path>
+<path d="M15 20 L32 19.6 M15 27 L27 26.8"></path>
+</svg>
+<p style="margin: 0; font-size: var(--b2-size); line-height: var(--b2-lh);">No computer? Send the file or the gazette ID to <strong>eGazette on WhatsApp</strong> at [WhatsApp number].</p>
+</div>
+</section>
+<section aria-labelledby="result-title" style="display: flex; flex-direction: column; gap: var(--space-6);">
+<div style="display: flex; flex-direction: column; gap: var(--space-2);">
+<h2 id="result-title" style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h5-size); line-height: 1.25; color: #000;">Result</h2>
+<p style="margin: 0; font-size: var(--b2-size); line-height: var(--b2-lh);">Shown here after a check.</p>
+</div>
+<div role="status">
+<div class="card card-base card-elev" style="border-radius:var(--radius-3);padding:var(--space-8)">
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-7);">
+<svg aria-hidden="true" fill="none" height="96" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" style="flex-shrink: 0;" viewbox="0 0 64 64" width="96">
+<path d="M22 42 L17 58 L24 54 L28 60 L31 46 M42 42 L47 58 L40 54 L36 60 L33 46"></path>
+<circle cx="32" cy="27" fill="#cfeace" r="19"></circle>
+<path d="M24 27 L30 33 L41 20" stroke-width="3"></path>
+</svg>
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-4); align-items: flex-start;">
+<span class="badge badge-success"><span aria-hidden="true" class="badge-dot"></span>Authentic</span>
+<h3 style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h6-size); line-height: 1.3;">This copy is real and unchanged</h3>
+<dl style="margin: 0; width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: var(--space-4) var(--space-6); font-size: var(--b2-size); line-height: var(--b2-lh);">
+<div><dt style="font-size: var(--b3-size); line-height: var(--b3-lh); font-weight: 600;">Notice</dt><dd style="margin: 0;">[Post name] Recruitment Rules, 2026</dd></div>
+<div><dt style="font-size: var(--b3-size); line-height: var(--b3-lh); font-weight: 600;">Gazette ID</dt><dd style="margin: 0;">CG-DL-E-[DDMMYYYY]-[No.]</dd></div>
+<div><dt style="font-size: var(--b3-size); line-height: var(--b3-lh); font-weight: 600;">Signed by</dt><dd style="margin: 0;">[Name], [Department]</dd></div>
+<div><dt style="font-size: var(--b3-size); line-height: var(--b3-lh); font-weight: 600;">Assent by</dt><dd style="margin: 0;">[Authorising office]</dd></div>
+<div><dt style="font-size: var(--b3-size); line-height: var(--b3-lh); font-weight: 600;">Signed on</dt><dd style="margin: 0;">[DD Mon 2026, HH:MM IST]</dd></div>
+<div><dt style="font-size: var(--b3-size); line-height: var(--b3-lh); font-weight: 600;">Published on</dt><dd style="margin: 0;">[DD Mon 2026]</dd></div>
+</dl>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-3); padding-top: var(--space-2);">
+<a class="btn btn-md btn-secondary" href="#/notice">Open the original</a>
+<a class="btn btn-md btn-ghost" href="#">Download PDF</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="card card-outline" style="border-radius:var(--radius-3);padding:var(--space-7)">
+<div style="display: flex; flex-direction: column; gap: var(--space-3); align-items: flex-start;">
+<span class="badge badge-error"><span aria-hidden="true" class="badge-dot"></span>Not verified</span>
+<p style="margin: 0; font-size: var(--b2-size); line-height: var(--b2-lh); max-width: 720px;">If a check fails, the copy does not match a signed notice. It may be changed or fake. Do not rely on it. Get the original from eGazette, or <a href="#">contact us</a>.</p>
+</div>
+</div>
+</section>
+</div><div class="page" data-route="publish" data-title="e-Publish" hidden="" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-10);">
+<div style="display: flex; flex-direction: column; gap: var(--space-3); max-width: 720px;">
+<p style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase;">For ministries and departments</p>
+<h1 style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h3-size); line-height: 1.2; letter-spacing: var(--tracking-tight); color: #000;" tabindex="-1">e-Publish</h1>
+<p style="margin: 0; font-size: var(--b1-size); line-height: var(--b1-lh);">Draft, review, sign and publish a notice. You do the work in eOffice. This page shows where each notice is.</p>
+</div>
+<ol aria-label="Steps to publish" style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: var(--space-6);">
+<li aria-current="step" style="display: flex; flex-direction: column; gap: var(--space-2);">
+<span aria-hidden="true" style="width: 44px; height: 44px; box-sizing: border-box; border-radius: 50%; border: 2px solid #000; background: var(--violet-surface); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: var(--b1-size);">1</span>
+<span style="font-family: var(--font-serif); font-weight: 700; font-size: var(--h7-size); line-height: 30px;">Draft <span style="font-family: var(--font-sans); font-weight: 500; font-size: var(--b3-size);">(you are here)</span></span>
+<span style="font-size: var(--b3-size); line-height: var(--b3-lh);">Your department writes the notice in BNL.</span>
+</li>
+<li style="display: flex; flex-direction: column; gap: var(--space-2);">
+<span aria-hidden="true" style="width: 44px; height: 44px; box-sizing: border-box; border-radius: 50%; border: 1px solid #767676; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: var(--b1-size);">2</span>
+<span style="font-family: var(--font-serif); font-weight: 700; font-size: var(--h7-size); line-height: 30px;">Review</span>
+<span style="font-size: var(--b3-size); line-height: var(--b3-lh);">The Legal Publication Officer checks the BNL draft.</span>
+</li>
+<li style="display: flex; flex-direction: column; gap: var(--space-2);">
+<span aria-hidden="true" style="width: 44px; height: 44px; box-sizing: border-box; border-radius: 50%; border: 1px solid #767676; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: var(--b1-size);">3</span>
+<span style="font-family: var(--font-serif); font-weight: 700; font-size: var(--h7-size); line-height: 30px;">Sign</span>
+<span style="font-size: var(--b3-size); line-height: var(--b3-lh);">Your department signs. The authoriser gives assent (President, Minister or other, by type).</span>
+</li>
+<li style="display: flex; flex-direction: column; gap: var(--space-2);">
+<span aria-hidden="true" style="width: 44px; height: 44px; box-sizing: border-box; border-radius: 50%; border: 1px solid #767676; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: var(--b1-size);">4</span>
+<span style="font-family: var(--font-serif); font-weight: 700; font-size: var(--h7-size); line-height: 30px;">Publish</span>
+<span style="font-size: var(--b3-size); line-height: var(--b3-lh);">It goes live as BNL, PDF with a signed QR code, and a web page.</span>
+</li>
+</ol>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-8);">
+<div style="flex: 999 1 600px; min-width: 0;">
+<div class="card card-base card-elev" style="border-radius:var(--radius-3);padding:var(--space-8)">
+<form aria-labelledby="new-title" style="margin: 0; display: flex; flex-direction: column; gap: var(--space-6);">
+<h2 id="new-title" style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h6-size); line-height: 1.3; color: #000;">Start a new notice</h2>
+<div class="field"><label class="field-label" for="f-12">Type of notice</label><div class="sel-wrap"><select id="f-12" style="height:44px"><option disabled="" selected="" value="">Select type</option><option>Act</option><option>Ordinance</option><option>Rule</option><option>Regulation</option><option>Order</option><option>Notification</option><option>Appointment</option><option>Master circular</option></select><svg aria-hidden="true" class="sel-chev" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="14"><path d="m6 9 6 6 6-6"></path></svg></div></div>
+<div class="field"><label class="field-label" for="f-11">Title of the notice</label><div class="field-box" style="height:44px"><input id="f-11" placeholder="For example: [Post name] Recruitment Rules, 2026" type="text"/></div></div>
+<fieldset style="margin: 0; padding: 0; border: none; display: flex; flex-direction: column; gap: var(--space-3);">
+<legend style="padding: 0; margin-bottom: var(--space-3); font-size: var(--b2-size); line-height: var(--b2-lh); font-weight: 600;">How do you want to draft it?</legend>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: var(--space-4);">
+<label style="display: flex; gap: var(--space-3); padding: var(--space-5); border: 2px solid #000; border-radius: var(--radius-2); background: var(--violet-surface); cursor: pointer;">
+<input checked="" class="r" name="draft" type="radio" value="upload"/>
+<span style="display: flex; flex-direction: column; gap: var(--space-1);"><span style="font-size: var(--b2-size); line-height: var(--b2-lh); font-weight: 600;">Upload a Word or PDF file</span><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">eOffice converts it to BNL. Check the result before you send it for review.</span></span>
+</label>
+<label style="display: flex; gap: var(--space-3); padding: var(--space-5); border: 1px solid #767676; border-radius: var(--radius-2); cursor: pointer;">
+<input class="r" name="draft" type="radio" value="editor"/>
+<span style="display: flex; flex-direction: column; gap: var(--space-1);"><span style="font-size: var(--b2-size); line-height: var(--b2-lh); font-weight: 600;">Write in the BNL Editor</span><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">Opens the BNL Editor in eOffice. No conversion is needed.</span></span>
+</label>
+</div>
+</fieldset>
+<fieldset style="margin: 0; padding: 0; border: none; display: flex; flex-direction: column; gap: var(--space-3);">
+<legend style="padding: 0; margin-bottom: var(--space-3); font-size: var(--b2-size); line-height: var(--b2-lh); font-weight: 600;">How will you sign it?</legend>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: var(--space-4);">
+<label style="display: flex; gap: var(--space-3); padding: var(--space-5); border: 1px solid #767676; border-radius: var(--radius-2); cursor: pointer;">
+<input class="r" name="sign" type="radio" value="self"/>
+<span style="display: flex; flex-direction: column; gap: var(--space-1);"><span style="font-size: var(--b2-size); line-height: var(--b2-lh); font-weight: 600;">Sign it yourself</span><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">Sign with your department’s digital signature. Then send it to the authoriser for assent.</span></span>
+</label>
+<label style="display: flex; gap: var(--space-3); padding: var(--space-5); border: 2px solid #000; border-radius: var(--radius-2); background: var(--violet-surface); cursor: pointer;">
+<input checked="" class="r" name="sign" type="radio" value="eoffice"/>
+<span style="display: flex; flex-direction: column; gap: var(--space-1);"><span style="font-size: var(--b2-size); line-height: var(--b2-lh); font-weight: 600;">Sign through eOffice</span><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">eOffice adds the department signature and starts the signature flow.</span></span>
+</label>
+</div>
+</fieldset>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-3); padding-top: var(--space-2);">
+<button class="btn btn-lg btn-secondary" type="submit">Continue</button>
+<button class="btn btn-lg btn-ghost" type="button">Save as draft</button>
+</div>
+</form>
+</div>
+</div>
+<aside aria-labelledby="mc-title" style="flex: 1 1 300px; min-width: 0;">
+<div class="card card-panel" style="border-radius:var(--radius-3);padding:var(--space-7)">
+<div style="display: flex; flex-direction: column; gap: var(--space-4); align-items: flex-start;">
+<svg aria-hidden="true" fill="none" height="64" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 64 64" width="64">
+<path d="M8 13 L56 12.5 L56.5 56 L8.5 56.5 Z" fill="#fff"></path>
+<path d="M8 24 L56 23.6"></path>
+<path d="M20 6 L20 17 M44 6 L44 17"></path>
+<path d="M24 40 L30 46 L42 32" stroke-width="3"></path>
+</svg>
+<h2 id="mc-title" style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h7-size); line-height: 30px;">Master circular</h2>
+<p style="margin: 0; font-size: var(--b2-size); line-height: var(--b2-lh);">Publish a master circular every 6 months. Your next one is due on <strong>[DD Mon 2026]</strong>.</p>
+<button class="btn btn-md btn-inverse" type="button">Start master circular</button>
+</div>
+</div>
+</aside>
+</div>
+<section aria-labelledby="mine-title" style="display: flex; flex-direction: column; gap: var(--space-5);">
+<h2 id="mine-title" style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h5-size); line-height: 1.25; color: #000;">Your notices</h2>
+<div style="overflow-x: auto;">
+<table class="t" style="min-width: 680px; font-size: var(--b2-size); line-height: var(--b2-lh);">
+<thead>
+<tr>
+<th scope="col" style="width: 42%; text-align: left; font-weight: 600; padding: 12px 16px 12px 0; border-bottom: 2px solid #000;">Notice</th>
+<th scope="col" style="width: 16%; text-align: left; font-weight: 600; padding: 12px 16px; border-bottom: 2px solid #000;">Type</th>
+<th scope="col" style="width: 24%; text-align: left; font-weight: 600; padding: 12px 16px; border-bottom: 2px solid #000;">Stage</th>
+<th scope="col" style="width: 18%; text-align: left; font-weight: 600; padding: 12px 0 12px 16px; border-bottom: 2px solid #000;">Updated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left; font-weight: 500; padding: 18px 16px 18px 0; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: middle;"><a href="#">[Title of notice]</a></th>
+<td style="padding: 18px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: middle;">Rule</td>
+<td style="padding: 18px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: middle;"><span class="badge badge-neutral"><span aria-hidden="true" class="badge-dot"></span>Draft</span></td>
+<td style="padding: 18px 0 18px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: middle;">[DD Mon 2026]</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left; font-weight: 500; padding: 18px 16px 18px 0; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: middle;"><a href="#">[Title of notice]</a></th>
+<td style="padding: 18px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: middle;">Order</td>
+<td style="padding: 18px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: middle;"><span class="badge badge-info"><span aria-hidden="true" class="badge-dot"></span>In review</span></td>
+<td style="padding: 18px 0 18px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: middle;">[DD Mon 2026]</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left; font-weight: 500; padding: 18px 16px 18px 0; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: middle;"><a href="#">[Title of notice]</a></th>
+<td style="padding: 18px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: middle;">Notification</td>
+<td style="padding: 18px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: middle;"><span class="badge badge-warning"><span aria-hidden="true" class="badge-dot"></span>Waiting for assent</span></td>
+<td style="padding: 18px 0 18px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: middle;">[DD Mon 2026]</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left; font-weight: 500; padding: 18px 16px 18px 0; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: middle;"><a href="#/notice">[Title of notice]</a></th>
+<td style="padding: 18px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: middle;">Master circular</td>
+<td style="padding: 18px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: middle;"><span class="badge badge-success"><span aria-hidden="true" class="badge-dot"></span>Published</span></td>
+<td style="padding: 18px 0 18px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: middle;">[DD Mon 2026]</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</main>
+<footer style="font-family: var(--font-sans); color: #000; background: var(--neutral-100); border-top: 1px solid rgba(0,0,0,0.1);">
+<div style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-8);">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: var(--space-7);">
+<div style="display: flex; flex-direction: column; gap: var(--space-3);">
+<span style="font-family: var(--font-serif); font-weight: 700; font-size: 24px; line-height: 30px;">eGazette</span>
+<p style="margin: 0; font-size: var(--b3-size); line-height: var(--b3-lh); max-width: 240px;">The official gazette of the Government of India. Every notice is digitally signed.</p>
+</div>
+<nav aria-labelledby="f-explore" style="display: flex; flex-direction: column; gap: var(--space-2);">
+<h2 id="f-explore" style="margin: 0 0 4px; font-size: var(--b2-size); line-height: var(--b2-lh); font-weight: 600;">Explore</h2>
+<a href="#/search" style="color: #000; font-size: var(--b3-size); line-height: 28px;">Search</a>
+<a href="#/laws" style="color: #000; font-size: var(--b3-size); line-height: 28px;">Browse laws</a>
+<a href="#" style="color: #000; font-size: var(--b3-size); line-height: 28px;">Gazette directory</a>
+<a href="#/verify" style="color: #000; font-size: var(--b3-size); line-height: 28px;">Verify a document</a>
+</nav>
+<nav aria-labelledby="f-about" style="display: flex; flex-direction: column; gap: var(--space-2);">
+<h2 id="f-about" style="margin: 0 0 4px; font-size: var(--b2-size); line-height: var(--b2-lh); font-weight: 600;">About</h2>
+<a href="#" style="color: #000; font-size: var(--b3-size); line-height: 28px;">About us</a>
+<a href="#" style="color: #000; font-size: var(--b3-size); line-height: 28px;">Contact us</a>
+<a href="#" style="color: #000; font-size: var(--b3-size); line-height: 28px;">Help</a>
+<a href="#" style="color: #000; font-size: var(--b3-size); line-height: 28px;">Accessibility statement</a>
+</nav>
+<nav aria-labelledby="f-dept" style="display: flex; flex-direction: column; gap: var(--space-2);">
+<h2 id="f-dept" style="margin: 0 0 4px; font-size: var(--b2-size); line-height: var(--b2-lh); font-weight: 600;">For departments</h2>
+<a href="#" style="color: #000; font-size: var(--b3-size); line-height: 28px;">Register</a>
+<a href="#" style="color: #000; font-size: var(--b3-size); line-height: 28px;">Sign in</a>
+<a href="#/publish" style="color: #000; font-size: var(--b3-size); line-height: 28px;">e-Publish</a>
+</nav>
+</div>
+<div style="border-top: 1px solid rgba(0,0,0,0.1); padding-top: var(--space-6); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2) var(--space-6); font-size: var(--b3-size); line-height: var(--b3-lh);">
+<p style="margin: 0;">Published by [Publishing office], Government of India</p>
+<p style="margin: 0;">Notices are available as web page, PDF and BNL.</p>
+</div>
+</div>
+</footer>
+<script>
+(function(){
+  var NAV = {"home":"home","search":"search","notice":"search","laws":"laws","verify":"verify","publish":null};
+  function show(route, focus){
+    var pages = document.querySelectorAll('.page');
+    var found = false;
+    pages.forEach(function(p){ var on = p.dataset.route === route; p.hidden = !on; if(on) found = p; });
+    if(!found){ route = 'home'; found = document.querySelector('.page[data-route="home"]'); found.hidden = false; }
+    document.title = found.dataset.title + ' – eGazette';
+    var cur = NAV[route];
+    document.querySelectorAll('[data-nav]').forEach(function(a){
+      if(a.dataset.nav === cur) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+    });
+    window.scrollTo(0,0);
+    if(focus){ var h = found.querySelector('h1'); if(h) h.focus({preventScroll:true}); }
+  }
+  function route(){ var m = location.hash.match(/^#\/([\w-]+)/); return m ? m[1] : 'home'; }
+  window.addEventListener('hashchange', function(){ if(/^#\//.test(location.hash)) show(route(), true); });
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a[href^="#"]');
+    if(!a) return;
+    var h = a.getAttribute('href');
+    if(h === '#'){ e.preventDefault(); return; }
+    if(h.indexOf('#/') === 0) return;
+    var t = document.getElementById(h.slice(1));
+    if(t){ e.preventDefault(); t.scrollIntoView(); if(!t.hasAttribute('tabindex')) t.setAttribute('tabindex','-1'); t.focus({preventScroll:true}); }
+  });
+  document.addEventListener('submit', function(e){
+    e.preventDefault();
+    var f = e.target;
+    if(f.getAttribute('role') === 'search'){ location.hash = '#/search'; }
+  });
+  show(route(), false);
+})();
+</script>
+</body>
+</html>
