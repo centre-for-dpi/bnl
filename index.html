@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>eGazette – clickable prototype</title>
+<title>eGazette and eOffice – clickable prototype</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..600&amp;family=Outfit:wght@300..700&amp;display=swap">
@@ -270,11 +270,17 @@ a:hover>.card-i.card-elev{box-shadow:var(--elevation-3)}
 .badge-info{background:var(--blue-100);color:var(--blue-500)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
+h1[tabindex="-1"]:focus{outline:none}
+.tb{min-height:40px;padding:0 14px;border:1px solid #767676;border-radius:var(--radius-1);background:#fff;color:#000;font:500 14px/1 var(--font-sans);cursor:pointer}
+.ta{resize:vertical;padding:12px 14px;background:#fff;border:1px solid var(--border-default);border-radius:var(--radius-1);font-family:var(--font-sans);font-size:var(--b2-size);line-height:var(--b2-lh);color:var(--text-body)}
+.ta:focus-visible{outline:none;border-color:var(--primary-200);box-shadow:0 0 0 3px rgba(101,100,219,.25)}
+.site-chrome[hidden]{display:none!important}
+
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<header style="font-family: var(--font-sans); color: #000; background: #fff; border-bottom: 1px solid rgba(0,0,0,0.1); --primary-400: #000;">
+<header class="site-chrome" style="font-family: var(--font-sans); color: #000; background: #fff; border-bottom: 1px solid rgba(0,0,0,0.1); --primary-400: #000;">
 <div style="background: var(--violet-surface);">
 <div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px;">
 <p style="margin: 0; font-family: var(--font-serif); font-style: italic; font-size: 15px; line-height: 22px; color: #000;">India’s growth story shall be written on the canvas of “Planned Urban Development”</p>
@@ -310,8 +316,7 @@ a:hover>.card-i.card-elev{box-shadow:var(--elevation-3)}
 </nav>
 </div>
 </header>
-<main id="main">
-<div class="page" data-route="home" data-title="Home" hidden="">
+<main class="page" data-route="home" data-title="Home – eGazette" hidden="">
 <section aria-labelledby="hero-title" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 48px 64px;">
 <div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-6);">
 <p style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase;">The Gazette of India</p>
@@ -515,7 +520,7 @@ a:hover>.card-i.card-elev{box-shadow:var(--elevation-3)}
 </ol>
 </div>
 </section>
-</div><div class="page" data-route="search" data-title="Search" hidden="" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-9);">
+</main><main class="page" data-route="search" data-title="Search – eGazette" hidden="" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-9);">
 <div style="display: flex; flex-direction: column; gap: var(--space-6);">
 <h1 style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h3-size); line-height: 1.2; letter-spacing: var(--tracking-tight); color: #000;" tabindex="-1">Search the Gazette</h1>
 <form aria-label="Search the Gazette" role="search" style="margin: 0; display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-4); max-width: 900px;">
@@ -638,7 +643,7 @@ a:hover>.card-i.card-elev{box-shadow:var(--elevation-3)}
 </nav>
 </section>
 </div>
-</div><div class="page" data-route="notice" data-title="Notice" hidden="" style="max-width: 1200px; margin: 0 auto; padding: 40px 24px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-8);">
+</main><main class="page" data-route="notice" data-title="Notice – eGazette" hidden="" style="max-width: 1200px; margin: 0 auto; padding: 40px 24px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-8);">
 <nav aria-label="Breadcrumb">
 <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2); font-size: var(--b3-size); line-height: 24px;">
 <li><a href="#/home">Home</a> /</li>
@@ -804,7 +809,7 @@ a:hover>.card-i.card-elev{box-shadow:var(--elevation-3)}
 </table>
 </div>
 </section>
-</div><div class="page" data-route="notice-withdrawn" data-title="Withdrawn notice" hidden="" style="max-width: 1200px; margin: 0 auto; padding: 40px 24px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-8);">
+</main><main class="page" data-route="notice-withdrawn" data-title="Withdrawn notice – eGazette" hidden="" style="max-width: 1200px; margin: 0 auto; padding: 40px 24px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-8);">
 <nav aria-label="Breadcrumb">
 <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2); font-size: var(--b3-size); line-height: 24px;">
 <li><a href="#/home">Home</a> /</li>
@@ -989,7 +994,7 @@ a:hover>.card-i.card-elev{box-shadow:var(--elevation-3)}
 </table>
 </div>
 </section>
-</div><div class="page" data-route="notice-reference" data-title="Reference text of a law" hidden="" style="max-width: 1200px; margin: 0 auto; padding: 40px 24px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-8);">
+</main><main class="page" data-route="notice-reference" data-title="Reference text of a law – eGazette" hidden="" style="max-width: 1200px; margin: 0 auto; padding: 40px 24px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-8);">
 <nav aria-label="Breadcrumb">
 <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2); font-size: var(--b3-size); line-height: 24px;">
 <li><a href="#/home">Home</a> /</li>
@@ -1178,7 +1183,7 @@ a:hover>.card-i.card-elev{box-shadow:var(--elevation-3)}
 </table>
 </div>
 </section>
-</div><div class="page" data-route="laws" data-title="Browse laws" hidden="" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-10);">
+</main><main class="page" data-route="laws" data-title="Browse laws – eGazette" hidden="" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-10);">
 <div style="display: flex; flex-direction: column; gap: var(--space-4); max-width: 720px;">
 <h1 style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h3-size); line-height: 1.2; letter-spacing: var(--tracking-tight); color: #000;" tabindex="-1">Browse laws</h1>
 <p style="margin: 0; font-size: var(--b1-size); line-height: var(--b1-lh);">Central and state laws, ordinances, regulations and the Constitution. These collections open on India Code (indiacode.gov.in) in a new tab.</p>
@@ -1301,7 +1306,7 @@ a:hover>.card-i.card-elev{box-shadow:var(--elevation-3)}
 <li style="display: flex; flex-direction: column; gap: var(--space-1);"><a href="https://indiacode.gov.in/collections/0cd83ff0-bdab-463b-b322-d01f147ad474?spc.sf=dc.date.issued&amp;spc.sd=DESC" rel="noopener" style="font-size: var(--b1-size); line-height: 32px; font-weight: 600;" target="_blank">Acts not enforced</a><span style="font-size: var(--b2-size); line-height: var(--b2-lh);">Acts passed but not yet in force.</span></li>
 </ul>
 </section>
-</div><div class="page" data-route="verify" data-title="Verify a document" hidden="" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-10);">
+</main><main class="page" data-route="verify" data-title="Verify a document – eGazette" hidden="" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-10);">
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-8);">
 <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-4); max-width: 680px;">
 <h1 style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h3-size); line-height: 1.2; letter-spacing: var(--tracking-tight); color: #000;" tabindex="-1">Check if a document is real</h1>
@@ -1419,14 +1424,14 @@ a:hover>.card-i.card-elev{box-shadow:var(--elevation-3)}
 </div>
 </div>
 </section>
-</div><div class="page" data-route="publish" data-title="e-Publish" hidden="" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-10);">
+</main><main class="page" data-route="publish" data-title="e-Publish – eGazette" hidden="" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-10);">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-6);">
 <div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-3); max-width: 720px;">
 <p style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase;">For ministries and departments</p>
 <h1 style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h3-size); line-height: 1.2; letter-spacing: var(--tracking-tight); color: #000;" tabindex="-1">e-Publish</h1>
 <p style="margin: 0; font-size: var(--b1-size); line-height: var(--b1-lh);">You draft, tag, sign and withdraw notices in eOffice. This page shows where each of your notices is.</p>
 </div>
-<a class="btn btn-lg btn-secondary" href="#">Open eOffice</a>
+<a class="btn btn-lg btn-secondary" href="#/eo-home">Open eOffice</a>
 </div>
 <section aria-labelledby="steps-title" style="display: flex; flex-direction: column; gap: var(--space-6);">
 <h2 id="steps-title" style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h5-size); line-height: 1.25; color: #000;">How a notice is published</h2>
@@ -1482,21 +1487,21 @@ a:hover>.card-i.card-elev{box-shadow:var(--elevation-3)}
 <td style="padding: 18px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;"><div style="display: flex; flex-direction: column; align-items: flex-start; gap: 6px;"><span class="tag tag-primary">Public-facing</span><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">Circular</span></div></td>
 <td style="padding: 18px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;"><span class="badge badge-neutral"><span aria-hidden="true" class="badge-dot"></span>Draft</span></td>
 <td style="padding: 18px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;">[DD Mon 2026]</td>
-<td style="padding: 18px 0 18px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;"><a href="#">Open in eOffice</a></td>
+<td style="padding: 18px 0 18px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;"><a href="#/eo-editor">Open in eOffice</a></td>
 </tr>
 <tr>
 <th scope="row" style="text-align: left; font-weight: 500; padding: 18px 16px 18px 0; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;">[Title of notice]</th>
 <td style="padding: 18px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;"><div style="display: flex; flex-direction: column; align-items: flex-start; gap: 6px;"><span class="tag tag-primary">Public-facing</span><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">Office memorandum</span></div></td>
 <td style="padding: 18px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;"><span class="badge badge-info"><span aria-hidden="true" class="badge-dot"></span>In review</span></td>
 <td style="padding: 18px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;">[DD Mon 2026]</td>
-<td style="padding: 18px 0 18px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;"><a href="#">Open in eOffice</a></td>
+<td style="padding: 18px 0 18px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;"><a href="#/eo-review">Open in eOffice</a></td>
 </tr>
 <tr>
 <th scope="row" style="text-align: left; font-weight: 500; padding: 18px 16px 18px 0; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;">[Title of notice]</th>
 <td style="padding: 18px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;"><div style="display: flex; flex-direction: column; align-items: flex-start; gap: 6px;"><span class="tag tag-neutral">Law</span><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">Rules</span></div></td>
 <td style="padding: 18px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;"><span class="badge badge-primary"><span aria-hidden="true" class="badge-dot"></span>Waiting for assent</span></td>
 <td style="padding: 18px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;">[DD Mon 2026]</td>
-<td style="padding: 18px 0 18px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;"><a href="#">Open in eOffice</a></td>
+<td style="padding: 18px 0 18px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;"><a href="#/eo-sign">Open in eOffice</a></td>
 </tr>
 <tr>
 <th scope="row" style="text-align: left; font-weight: 500; padding: 18px 16px 18px 0; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;">[Title of notice]</th>
@@ -1528,7 +1533,7 @@ a:hover>.card-i.card-elev{box-shadow:var(--elevation-3)}
 </svg>
 <h2 id="mc-title" style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h7-size); line-height: 30px;">Master circular</h2>
 <p style="margin: 0; font-size: var(--b2-size); line-height: var(--b2-lh);">Publish a master circular every 6 months. Your next one is due on <strong>[DD Mon 2026]</strong>.</p>
-<a class="btn btn-md btn-inverse" href="#">Start it in eOffice</a>
+<a class="btn btn-md btn-inverse" href="#/eo-new">Start it in eOffice</a>
 </div>
 </div>
 </section>
@@ -1550,9 +1555,915 @@ a:hover>.card-i.card-elev{box-shadow:var(--elevation-3)}
 </div>
 </section>
 </div>
+</main><div class="page" data-route="eo-home" data-title="Public notices – eOffice" hidden="" style="background: var(--neutral-100); color: #000; font-family: var(--font-sans); min-height: 100vh;">
+
+<header style="font-family: var(--font-sans); color: #000; background: #fff; border-bottom: 1px solid rgba(0,0,0,0.1);">
+<div style="padding: 12px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; min-height: 72px;">
+<a href="#/eo-home" style="display: flex; align-items: center; gap: 12px; color: #000; text-decoration: none; padding: 4px 0;">
+<svg aria-hidden="true" fill="none" height="40" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 48 48" width="40">
+<path d="M5 14 L5 40 L43 40.5 L43 16 L22 16 L18 11 L5 11 Z" fill="#f3e7ff"></path>
+<path d="M5 20 L43 19.6"></path>
+<path d="M13 28 L27 27.7 M13 33 L23 32.8"></path>
+</svg>
+<span style="display: flex; flex-direction: column;">
+<span style="font-family: var(--font-serif); font-weight: 700; font-size: 22px; line-height: 26px;">eOffice</span>
+<span style="font-size: 13px; line-height: 18px;">Ministry of [Name]</span>
+</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; font-size: 14px; line-height: 20px;">
+<div aria-label="Language" role="group" style="display: flex; align-items: center; gap: 4px;">
+<a aria-current="true" href="#" lang="en" style="color: #000; padding: 4px 10px; font-weight: 700; text-decoration: none; background: var(--violet-surface); border-radius: var(--radius-full);">English</a>
+<a href="#" hreflang="hi" lang="hi" style="color: #000; padding: 4px 10px;">हिन्दी</a>
+</div>
+<span style="display: flex; flex-direction: column; text-align: right;">
+<strong style="font-weight: 600;">[Name]</strong>
+<span>Section Officer, [Section]</span>
+</span>
+<a href="#" style="color: #000; padding: 4px 0;">Sign out</a>
+</div>
+</div>
+</header>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch;">
+<div style="flex: 1 1 240px; max-width: 100%;">
+<nav aria-label="eOffice" style="font-family: var(--font-sans); color: #000; background: #fff; border-right: 1px solid rgba(0,0,0,0.1); box-sizing: border-box; height: 100%; min-height: 640px; padding: 24px 16px; display: flex; flex-direction: column; gap: 24px;">
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h2 style="margin: 0 12px 8px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase;">eFile</h2>
+<a href="#/eo-diarise" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Receipts</a><a href="#" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Files</a><a href="#" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Drafts</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h2 style="margin: 0 12px 8px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase;">Public notices (BNL)</h2>
+<a aria-current="page" href="#/eo-home" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); background: var(--violet-surface); color: #000; font-weight: 700; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Overview</a><a href="#/eo-new" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">New notice</a><a href="#/eo-review" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Waiting for me</a><a href="#/eo-status" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Sent and published</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h2 style="margin: 0 12px 8px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase;">Other</h2>
+<a href="#" style="display: block; padding: 10px 12px; color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Knowledge (KMS)</a>
+<a href="#" style="display: block; padding: 10px 12px; color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Help</a>
+</div>
+</nav>
+</div>
+<main style="flex: 999 1 560px; min-width: 0; padding: 40px 48px 80px; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-9);">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-5);">
+<div style="display: flex; flex-direction: column; gap: var(--space-2); max-width: 640px;">
+<h1 style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h4-size); line-height: 1.2; letter-spacing: var(--tracking-tight); color: #000;" tabindex="-1">Public notices</h1>
+<p style="margin: 0; font-size: var(--b1-size); line-height: var(--b1-lh);">Draft, sign and publish notices to the eGazette. eOffice records every step.</p>
+</div>
+<a class="btn btn-lg btn-secondary" href="#/eo-new">New notice</a>
+</div>
+<ol aria-label="How a notice is published" style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: var(--space-4);">
+<li style="display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4); background: #fff; border-radius: var(--radius-2); border: 1px solid rgba(0,0,0,0.1);">
+<span aria-hidden="true" style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; background: var(--violet-surface); display: flex; align-items: center; justify-content: center; font-weight: 700;">1</span>
+<span style="display: flex; flex-direction: column;"><strong style="font-size: var(--b2-size); line-height: var(--b2-lh);">Draft</strong><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">You, in eOffice</span></span>
+</li>
+<li style="display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4); background: #fff; border-radius: var(--radius-2); border: 1px solid rgba(0,0,0,0.1);">
+<span aria-hidden="true" style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; background: var(--violet-surface); display: flex; align-items: center; justify-content: center; font-weight: 700;">2</span>
+<span style="display: flex; flex-direction: column;"><strong style="font-size: var(--b2-size); line-height: var(--b2-lh);">Sign</strong><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">Review, signature, assent</span></span>
+</li>
+<li style="display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4); background: #fff; border-radius: var(--radius-2); border: 1px solid rgba(0,0,0,0.1);">
+<span aria-hidden="true" style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; background: var(--violet-surface); display: flex; align-items: center; justify-content: center; font-weight: 700;">3</span>
+<span style="display: flex; flex-direction: column;"><strong style="font-size: var(--b2-size); line-height: var(--b2-lh);">Publish</strong><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">eOffice sends it to the eGazette</span></span>
+</li>
+<li style="display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4); background: #fff; border-radius: var(--radius-2); border: 1px solid rgba(0,0,0,0.1);">
+<span aria-hidden="true" style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; background: var(--violet-surface); display: flex; align-items: center; justify-content: center; font-weight: 700;">4</span>
+<span style="display: flex; flex-direction: column;"><strong style="font-size: var(--b2-size); line-height: var(--b2-lh);">Verify</strong><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">Anyone, on the eGazette</span></span>
+</li>
+</ol>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-6);">
+<section aria-labelledby="todo-title" style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-4);">
+<h2 id="todo-title" style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h6-size); line-height: 1.3; color: #000;">Waiting for you</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--space-3);">
+<li style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-5); background: #fff; border-radius: var(--radius-2); border: 1px solid rgba(0,0,0,0.1);">
+<span style="display: flex; flex-direction: column; gap: 2px;"><strong style="font-size: var(--b2-size); line-height: var(--b2-lh);">[Subject of circular]</strong><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">Draft · 1 check to fix</span></span>
+<a href="#/eo-editor" style="font-weight: 500; padding: 10px 0;">Continue draft</a>
+</li>
+<li style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-5); background: #fff; border-radius: var(--radius-2); border: 1px solid rgba(0,0,0,0.1);">
+<span style="display: flex; flex-direction: column; gap: 2px;"><strong style="font-size: var(--b2-size); line-height: var(--b2-lh);">[Subject of office memorandum]</strong><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">Returned by the Legal Publication Officer · 1 comment</span></span>
+<a href="#/eo-review" style="font-weight: 500; padding: 10px 0;">See comment</a>
+</li>
+<li style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-5); background: #fff; border-radius: var(--radius-2); border: 1px solid rgba(0,0,0,0.1);">
+<span style="display: flex; flex-direction: column; gap: 2px;"><strong style="font-size: var(--b2-size); line-height: var(--b2-lh);">[Title of old circular, 2019]</strong><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">Legacy file · converted to BNL · check the result</span></span>
+<a href="#/eo-review" style="font-weight: 500; padding: 10px 0;">Check conversion</a>
+</li>
+</ul>
+</section>
+<aside aria-labelledby="mc-title" style="flex: 1 1 300px; min-width: 0;">
+<div class="card card-panel" style="border-radius:var(--radius-3);padding:var(--space-6)">
+<div style="display: flex; flex-direction: column; gap: var(--space-3); align-items: flex-start;">
+<svg aria-hidden="true" fill="none" height="48" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 64 64" width="48">
+<path d="M8 13 L56 12.5 L56.5 56 L8.5 56.5 Z" fill="#fff"></path>
+<path d="M8 24 L56 23.6"></path>
+<path d="M20 6 L20 17 M44 6 L44 17"></path>
+<path d="M24 40 L30 46 L42 32" stroke-width="3"></path>
+</svg>
+<h2 id="mc-title" style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h7-size); line-height: 30px;">Master circular due</h2>
+<p style="margin: 0; font-size: var(--b2-size); line-height: var(--b2-lh);">Your section publishes one every 6 months. The next one is due on <strong>[DD Mon 2026]</strong>.</p>
+<a class="btn btn-md btn-inverse" href="#/eo-new">Start master circular</a>
+</div>
+</div>
+</aside>
+</div>
+<section aria-labelledby="all-title" style="display: flex; flex-direction: column; gap: var(--space-4);">
+<h2 id="all-title" style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h6-size); line-height: 1.3; color: #000;">Notices from your section</h2>
+<div style="overflow-x: auto; background: #fff; border-radius: var(--radius-2); border: 1px solid rgba(0,0,0,0.1); padding: 0 var(--space-5);">
+<table class="t" style="min-width: 760px; font-size: var(--b2-size); line-height: var(--b2-lh);">
+<thead>
+<tr>
+<th scope="col" style="width: 36%; text-align: left; font-weight: 600; padding: 14px 16px 14px 0; border-bottom: 2px solid #000;">Notice</th>
+<th scope="col" style="width: 22%; text-align: left; font-weight: 600; padding: 14px 16px; border-bottom: 2px solid #000;">Category</th>
+<th scope="col" style="width: 26%; text-align: left; font-weight: 600; padding: 14px 16px; border-bottom: 2px solid #000;">Stage</th>
+<th scope="col" style="width: 16%; text-align: left; font-weight: 600; padding: 14px 0 14px 16px; border-bottom: 2px solid #000;">Updated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left; font-weight: 500; padding: 16px 16px 16px 0; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;"><a href="#/eo-editor">[Subject of circular]</a></th>
+<td style="padding: 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;">Public-facing · Circular</td>
+<td style="padding: 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;"><span class="badge badge-neutral"><span aria-hidden="true" class="badge-dot"></span>Draft</span></td>
+<td style="padding: 16px 0 16px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;">[DD Mon 2026]</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left; font-weight: 500; padding: 16px 16px 16px 0; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;"><a href="#/eo-review">[Subject of office memorandum]</a></th>
+<td style="padding: 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;">Public-facing · Office memorandum</td>
+<td style="padding: 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;"><span class="badge badge-info"><span aria-hidden="true" class="badge-dot"></span>In review</span></td>
+<td style="padding: 16px 0 16px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;">[DD Mon 2026]</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left; font-weight: 500; padding: 16px 16px 16px 0; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;"><a href="#/eo-sign">[Name] Rules, 2026</a></th>
+<td style="padding: 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;">Law · Rules</td>
+<td style="padding: 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;"><span class="badge badge-primary"><span aria-hidden="true" class="badge-dot"></span>Waiting for assent</span></td>
+<td style="padding: 16px 0 16px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;">[DD Mon 2026]</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left; font-weight: 500; padding: 16px 16px 16px 0; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;"><a href="#/eo-status">[Subject of master circular]</a></th>
+<td style="padding: 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;">Public-facing · Master circular</td>
+<td style="padding: 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;"><span class="badge badge-success"><span aria-hidden="true" class="badge-dot"></span>Published</span></td>
+<td style="padding: 16px 0 16px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); vertical-align: top;">[DD Mon 2026]</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+</div><div class="page" data-route="eo-new" data-title="New notice – eOffice" hidden="" style="background: var(--neutral-100); color: #000; font-family: var(--font-sans); min-height: 100vh;">
+
+<header style="font-family: var(--font-sans); color: #000; background: #fff; border-bottom: 1px solid rgba(0,0,0,0.1);">
+<div style="padding: 12px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; min-height: 72px;">
+<a href="#/eo-home" style="display: flex; align-items: center; gap: 12px; color: #000; text-decoration: none; padding: 4px 0;">
+<svg aria-hidden="true" fill="none" height="40" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 48 48" width="40">
+<path d="M5 14 L5 40 L43 40.5 L43 16 L22 16 L18 11 L5 11 Z" fill="#f3e7ff"></path>
+<path d="M5 20 L43 19.6"></path>
+<path d="M13 28 L27 27.7 M13 33 L23 32.8"></path>
+</svg>
+<span style="display: flex; flex-direction: column;">
+<span style="font-family: var(--font-serif); font-weight: 700; font-size: 22px; line-height: 26px;">eOffice</span>
+<span style="font-size: 13px; line-height: 18px;">Ministry of [Name]</span>
+</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; font-size: 14px; line-height: 20px;">
+<div aria-label="Language" role="group" style="display: flex; align-items: center; gap: 4px;">
+<a aria-current="true" href="#" lang="en" style="color: #000; padding: 4px 10px; font-weight: 700; text-decoration: none; background: var(--violet-surface); border-radius: var(--radius-full);">English</a>
+<a href="#" hreflang="hi" lang="hi" style="color: #000; padding: 4px 10px;">हिन्दी</a>
+</div>
+<span style="display: flex; flex-direction: column; text-align: right;">
+<strong style="font-weight: 600;">[Name]</strong>
+<span>Section Officer, [Section]</span>
+</span>
+<a href="#" style="color: #000; padding: 4px 0;">Sign out</a>
+</div>
+</div>
+</header>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch;">
+<div style="flex: 1 1 240px; max-width: 100%;">
+<nav aria-label="eOffice" style="font-family: var(--font-sans); color: #000; background: #fff; border-right: 1px solid rgba(0,0,0,0.1); box-sizing: border-box; height: 100%; min-height: 640px; padding: 24px 16px; display: flex; flex-direction: column; gap: 24px;">
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h2 style="margin: 0 12px 8px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase;">eFile</h2>
+<a href="#/eo-diarise" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Receipts</a><a href="#" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Files</a><a href="#" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Drafts</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h2 style="margin: 0 12px 8px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase;">Public notices (BNL)</h2>
+<a href="#/eo-home" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Overview</a><a aria-current="page" href="#/eo-new" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); background: var(--violet-surface); color: #000; font-weight: 700; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">New notice</a><a href="#/eo-review" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Waiting for me</a><a href="#/eo-status" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Sent and published</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h2 style="margin: 0 12px 8px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase;">Other</h2>
+<a href="#" style="display: block; padding: 10px 12px; color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Knowledge (KMS)</a>
+<a href="#" style="display: block; padding: 10px 12px; color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Help</a>
+</div>
+</nav>
+</div>
+<main style="flex: 999 1 560px; min-width: 0; padding: 40px 48px 80px; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-7);">
+<nav aria-label="Breadcrumb" style="font-size: var(--b3-size); line-height: 24px;"><a href="#/eo-home">Public notices</a> / New notice</nav>
+<div style="display: flex; flex-direction: column; gap: var(--space-4);">
+<h1 style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h4-size); line-height: 1.2; letter-spacing: var(--tracking-tight); color: #000;" tabindex="-1">New notice</h1>
+<ol aria-label="Steps" style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); font-size: var(--b3-size); line-height: 24px;">
+<li aria-current="step" style="display: flex; align-items: center; gap: var(--space-2); font-weight: 700;"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; border: 2px solid #000; background: var(--violet-surface); box-sizing: border-box; display: flex; align-items: center; justify-content: center;">1</span>Draft</li>
+<li style="display: flex; align-items: center; gap: var(--space-2);"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; border: 1px solid #767676; box-sizing: border-box; display: flex; align-items: center; justify-content: center;">2</span>Sign</li>
+<li style="display: flex; align-items: center; gap: var(--space-2);"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; border: 1px solid #767676; box-sizing: border-box; display: flex; align-items: center; justify-content: center;">3</span>Publish</li>
+<li style="display: flex; align-items: center; gap: var(--space-2);"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; border: 1px solid #767676; box-sizing: border-box; display: flex; align-items: center; justify-content: center;">4</span>Verify (on the eGazette)</li>
+</ol>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-6);">
+<div style="flex: 999 1 560px; min-width: 0;">
+<div class="card card-base" style="border-radius:var(--radius-3);padding:var(--space-8)">
+<form aria-label="Details of the new notice" style="margin: 0; display: flex; flex-direction: column; gap: var(--space-7);">
+<fieldset style="margin: 0; padding: 0; border: none; display: flex; flex-direction: column; gap: var(--space-3);">
+<legend style="padding: 0; margin-bottom: var(--space-3); font-size: var(--b2-size); line-height: var(--b2-lh); font-weight: 600;">Category tag</legend>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: var(--space-3);">
+<label style="display: flex; gap: var(--space-3); padding: var(--space-4); border: 1px solid #767676; border-radius: var(--radius-2); cursor: pointer;">
+<input class="r" name="cat" type="radio" value="law"/>
+<span style="display: flex; flex-direction: column; gap: 2px;"><strong style="font-size: var(--b2-size); line-height: var(--b2-lh);">Law</strong><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">Acts, rules, regulations and notifications. Rules and edicts go to the Legislative Department for vetting.</span></span>
+</label>
+<label style="display: flex; gap: var(--space-3); padding: var(--space-4); border: 2px solid #000; border-radius: var(--radius-2); background: var(--violet-surface); cursor: pointer;">
+<input checked="" class="r" name="cat" type="radio" value="public"/>
+<span style="display: flex; flex-direction: column; gap: 2px;"><strong style="font-size: var(--b2-size); line-height: var(--b2-lh);">Public-facing</strong><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">Office memoranda, orders, circulars, guidelines, policies and forms.</span></span>
+</label>
+<label style="display: flex; gap: var(--space-3); padding: var(--space-4); border: 1px solid #767676; border-radius: var(--radius-2); cursor: pointer;">
+<input class="r" name="cat" type="radio" value="internal"/>
+<span style="display: flex; flex-direction: column; gap: 2px;"><strong style="font-size: var(--b2-size); line-height: var(--b2-lh);">Internal</strong><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">Internal orders, notes and minutes. Stays in eOffice. Not published.</span></span>
+</label>
+</div>
+</fieldset>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: var(--space-5);">
+<div class="field"><label class="field-label" for="f-16">Type of document</label><div class="sel-wrap"><select id="f-16" style="height:44px"><option disabled="" selected="" value="">Circular</option><option>Office memorandum</option><option>Government order</option><option>Executive order</option><option>Circular</option><option>Master circular</option><option>Guideline</option><option>Policy</option><option>Form</option></select><svg aria-hidden="true" class="sel-chev" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="14"><path d="m6 9 6 6 6-6"></path></svg></div></div>
+<div class="field"><label class="field-label" for="f-15">Issued by</label><div class="field-box" style="height:44px"><input id="f-15" type="text" value="[Section], Ministry of [Name]"/></div></div>
+</div>
+<div class="field"><label class="field-label" for="f-14">Subject</label><div class="field-box" style="height:44px"><input id="f-14" placeholder="What the notice is about, in one line" type="text"/></div></div>
+<fieldset style="margin: 0; padding: 0; border: none; display: flex; flex-direction: column; gap: var(--space-2);">
+<legend style="padding: 0; margin-bottom: var(--space-3); font-size: var(--b2-size); line-height: var(--b2-lh); font-weight: 600;">Stream</legend>
+<label style="display: flex; align-items: center; gap: var(--space-3); font-size: var(--b2-size); line-height: var(--b2-lh); min-height: 32px;"><input checked="" class="r" name="stream" type="radio" value="normal"/> Normal</label>
+<label style="display: flex; align-items: center; gap: var(--space-3); font-size: var(--b2-size); line-height: var(--b2-lh); min-height: 32px;"><input class="r" name="stream" type="radio" value="master"/> Master circular (every 6 months)</label>
+</fieldset>
+<fieldset style="margin: 0; padding: 0; border: none; display: flex; flex-direction: column; gap: var(--space-3);">
+<legend style="padding: 0; margin-bottom: var(--space-3); font-size: var(--b2-size); line-height: var(--b2-lh); font-weight: 600;">How do you want to draft it?</legend>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: var(--space-3);">
+<label style="display: flex; gap: var(--space-3); padding: var(--space-4); border: 2px solid #000; border-radius: var(--radius-2); background: var(--violet-surface); cursor: pointer;">
+<input checked="" class="r" name="route" type="radio" value="editor"/>
+<span style="display: flex; flex-direction: column; gap: 2px;"><strong style="font-size: var(--b2-size); line-height: var(--b2-lh);">Write in the BNL Editor</strong><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">A template for this type. No conversion is needed.</span></span>
+</label>
+<label style="display: flex; gap: var(--space-3); padding: var(--space-4); border: 1px solid #767676; border-radius: var(--radius-2); cursor: pointer;">
+<input class="r" name="route" type="radio" value="upload"/>
+<span style="display: flex; flex-direction: column; gap: 2px;"><strong style="font-size: var(--b2-size); line-height: var(--b2-lh);">Upload a Word or PDF file</strong><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">eOffice converts it to BNL. The Ministry of Law reviews the draft.</span></span>
+</label>
+</div>
+</fieldset>
+<p style="margin: 0; padding: var(--space-4); background: var(--neutral-100); border-radius: var(--radius-1); font-size: var(--b3-size); line-height: var(--b3-lh);"><strong>Grading: Normal.</strong> A file graded Confidential or higher cannot be tagged for publication.</p>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-3);">
+<a class="btn btn-lg btn-secondary" href="#/eo-editor">Continue</a>
+<a class="btn btn-lg btn-ghost" href="#/eo-home">Cancel</a>
+</div>
+</form>
+</div>
+</div>
+<aside aria-labelledby="next-title" style="flex: 1 1 280px; min-width: 0;">
+<div class="card card-panel" style="border-radius:var(--radius-3);padding:var(--space-6)">
+<div style="display: flex; flex-direction: column; gap: var(--space-4);">
+<h2 id="next-title" style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h7-size); line-height: 30px;">What happens next</h2>
+<ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: var(--space-3); font-size: var(--b3-size); line-height: var(--b3-lh);">
+<li>You write the notice. eOffice checks numbering and required details as you type.</li>
+<li>The Legal Publication Officer reviews the BNL draft.</li>
+<li>Your department signs it. The authorising office gives assent, if the type needs it.</li>
+<li>eOffice sends the signed file to the eGazette. It goes live with a seal and time stamp.</li>
+</ol>
+</div>
+</div>
+</aside>
 </div>
 </main>
-<footer style="font-family: var(--font-sans); color: #000; background: var(--neutral-100); border-top: 1px solid rgba(0,0,0,0.1);">
+</div>
+</div><div class="page" data-route="eo-editor" data-title="BNL Editor – eOffice" hidden="" style="background: var(--neutral-100); color: #000; font-family: var(--font-sans); min-height: 100vh;">
+
+<header style="font-family: var(--font-sans); color: #000; background: #fff; border-bottom: 1px solid rgba(0,0,0,0.1);">
+<div style="padding: 12px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; min-height: 72px;">
+<a href="#/eo-home" style="display: flex; align-items: center; gap: 12px; color: #000; text-decoration: none; padding: 4px 0;">
+<svg aria-hidden="true" fill="none" height="40" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 48 48" width="40">
+<path d="M5 14 L5 40 L43 40.5 L43 16 L22 16 L18 11 L5 11 Z" fill="#f3e7ff"></path>
+<path d="M5 20 L43 19.6"></path>
+<path d="M13 28 L27 27.7 M13 33 L23 32.8"></path>
+</svg>
+<span style="display: flex; flex-direction: column;">
+<span style="font-family: var(--font-serif); font-weight: 700; font-size: 22px; line-height: 26px;">eOffice</span>
+<span style="font-size: 13px; line-height: 18px;">Ministry of [Name]</span>
+</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; font-size: 14px; line-height: 20px;">
+<div aria-label="Language" role="group" style="display: flex; align-items: center; gap: 4px;">
+<a aria-current="true" href="#" lang="en" style="color: #000; padding: 4px 10px; font-weight: 700; text-decoration: none; background: var(--violet-surface); border-radius: var(--radius-full);">English</a>
+<a href="#" hreflang="hi" lang="hi" style="color: #000; padding: 4px 10px;">हिन्दी</a>
+</div>
+<span style="display: flex; flex-direction: column; text-align: right;">
+<strong style="font-weight: 600;">[Name]</strong>
+<span>Section Officer, [Section]</span>
+</span>
+<a href="#" style="color: #000; padding: 4px 0;">Sign out</a>
+</div>
+</div>
+</header>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch;">
+<div style="flex: 1 1 240px; max-width: 100%;">
+<nav aria-label="eOffice" style="font-family: var(--font-sans); color: #000; background: #fff; border-right: 1px solid rgba(0,0,0,0.1); box-sizing: border-box; height: 100%; min-height: 640px; padding: 24px 16px; display: flex; flex-direction: column; gap: 24px;">
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h2 style="margin: 0 12px 8px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase;">eFile</h2>
+<a href="#/eo-diarise" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Receipts</a><a href="#" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Files</a><a href="#" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Drafts</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h2 style="margin: 0 12px 8px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase;">Public notices (BNL)</h2>
+<a href="#/eo-home" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Overview</a><a aria-current="page" href="#/eo-new" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); background: var(--violet-surface); color: #000; font-weight: 700; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">New notice</a><a href="#/eo-review" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Waiting for me</a><a href="#/eo-status" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Sent and published</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h2 style="margin: 0 12px 8px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase;">Other</h2>
+<a href="#" style="display: block; padding: 10px 12px; color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Knowledge (KMS)</a>
+<a href="#" style="display: block; padding: 10px 12px; color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Help</a>
+</div>
+</nav>
+</div>
+<main style="flex: 999 1 560px; min-width: 0; padding: 32px 48px 80px; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-6);">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4);">
+<div style="display: flex; flex-direction: column; gap: var(--space-2);">
+<nav aria-label="Breadcrumb" style="font-size: var(--b3-size); line-height: 24px;"><a href="#/eo-home">Public notices</a> / BNL Editor</nav>
+<h1 style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h5-size); line-height: 1.25; color: #000;" tabindex="-1">[Subject of circular]</h1>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); font-size: var(--b3-size); line-height: var(--b3-lh);">
+<span class="tag tag-primary">Public-facing</span>
+<span style="font-weight: 600;">Circular</span>
+<span>· Saved at [HH:MM]</span>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-3);">
+<button class="btn btn-lg btn-ghost" type="button">Preview</button>
+<a class="btn btn-lg btn-secondary" href="#/eo-review">Send for review</a>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-6);">
+<nav aria-label="Parts of the notice" style="flex: 0 1 200px; min-width: 160px; display: flex; flex-direction: column; gap: 2px; font-size: var(--b3-size); line-height: var(--b3-lh);">
+<h2 style="margin: 0 0 8px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase;">Parts</h2>
+<a href="#p-head" style="padding: 8px 10px; text-decoration: none;">Heading</a>
+<a aria-current="location" href="#p-1" style="padding: 8px 10px; text-decoration: none; background: var(--violet-surface); border-radius: var(--radius-1); font-weight: 700;">1. [Heading]</a>
+<a href="#p-2" style="padding: 8px 10px; text-decoration: none;">2. [Heading]</a>
+<a href="#p-3" style="padding: 8px 10px; text-decoration: none;">3. [Heading]</a>
+<a href="#p-sig" style="padding: 8px 10px; text-decoration: none;">Signature block</a>
+<button class="tb" style="margin-top: 8px; align-self: flex-start;" type="button">Add a part</button>
+</nav>
+<section aria-label="Text of the notice" style="flex: 999 1 440px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-3);">
+<div aria-label="Insert" role="toolbar" style="display: flex; flex-wrap: wrap; gap: var(--space-2);">
+<button class="tb" type="button">Paragraph</button>
+<button class="tb" type="button">Clause</button>
+<button class="tb" type="button">Table</button>
+<button class="tb" type="button">Link to a law</button>
+<button class="tb" type="button">Annexure</button>
+</div>
+<div style="background: #fff; border: 1px solid rgba(0,0,0,0.1); border-radius: var(--radius-3); padding: 40px 40px 40px 24px; display: flex; flex-direction: column; gap: var(--space-5); font-family: var(--font-serif); font-size: 18px; line-height: 30px;">
+<div id="p-head" style="display: flex; gap: var(--space-4);">
+<span style="flex: 0 0 88px; font-family: var(--font-sans); font-size: 12px; line-height: 30px; font-weight: 600;">HEADING</span>
+<div style="display: flex; flex-direction: column;"><strong>MINISTRY OF [NAME]</strong><strong>CIRCULAR No. [No.]</strong><span>New Delhi, the [DD Month, 2026]</span></div>
+</div>
+<div id="p-1" style="display: flex; gap: var(--space-4); padding: 8px; margin: -8px; border: 2px solid #000; border-radius: var(--radius-1);">
+<span style="flex: 0 0 88px; font-family: var(--font-sans); font-size: 12px; line-height: 30px; font-weight: 600;">PART 1</span>
+<p style="margin: 0;"><strong>1. [Heading].</strong>—[Text that refers to <span style="background: #ffebb5; text-decoration: underline dotted; text-underline-offset: 4px;">section 8 of the Information Technology Act, 2000</span>.]</p>
+</div>
+<div id="p-2" style="display: flex; gap: var(--space-4);">
+<span style="flex: 0 0 88px; font-family: var(--font-sans); font-size: 12px; line-height: 30px; font-weight: 600;">PART 2</span>
+<p style="margin: 0;"><strong>2. [Heading].</strong>—[Text.]</p>
+</div>
+<div id="p-3" style="display: flex; gap: var(--space-4);">
+<span style="flex: 0 0 88px; font-family: var(--font-sans); font-size: 12px; line-height: 30px; font-weight: 600;">PART 3</span>
+<p style="margin: 0;"><strong>3. [Heading].</strong>—[Text.]</p>
+</div>
+<div id="p-sig" style="display: flex; gap: var(--space-4);">
+<span style="flex: 0 0 88px; font-family: var(--font-sans); font-size: 12px; line-height: 30px; font-weight: 600;">SIGNATURE</span>
+<div style="display: flex; flex-direction: column;"><span>[Name of officer]</span><span>[Designation]</span></div>
+</div>
+</div>
+</section>
+<aside aria-label="Details and checks" style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-4);">
+<section aria-labelledby="chk-title" style="background: #fff; border: 1px solid rgba(0,0,0,0.1); border-radius: var(--radius-2); padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3);">
+<h2 id="chk-title" style="margin: 0; font-size: var(--b1-size); line-height: var(--b1-lh); font-weight: 600;">Checks</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--space-3); font-size: var(--b3-size); line-height: var(--b3-lh);">
+<li style="display: flex; gap: var(--space-2);"><svg aria-hidden="true" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" style="flex-shrink: 0;" viewbox="0 0 24 24" width="20"><path d="M5 12 L10 17 L19 7"></path></svg><span><strong>Passed:</strong> numbering is in order.</span></li>
+<li style="display: flex; gap: var(--space-2);"><svg aria-hidden="true" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" style="flex-shrink: 0;" viewbox="0 0 24 24" width="20"><path d="M5 12 L10 17 L19 7"></path></svg><span><strong>Passed:</strong> issuer, date and subject are filled in.</span></li>
+<li style="display: flex; gap: var(--space-2); padding: var(--space-3); background: #ffebb5; border-radius: var(--radius-1);"><svg aria-hidden="true" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" style="flex-shrink: 0;" viewbox="0 0 24 24" width="20"><path d="M12 4 L22 20 L2 20 Z"></path><path d="M12 10 L12 14 M12 17 L12 17.5"></path></svg><span style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start;"><span><strong>To fix:</strong> 1 reference to a law has no link.</span><button class="tb" type="button">Link it</button></span></li>
+</ul>
+</section>
+<section aria-labelledby="det-title" style="background: #fff; border: 1px solid rgba(0,0,0,0.1); border-radius: var(--radius-2); padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3);">
+<h2 id="det-title" style="margin: 0; font-size: var(--b1-size); line-height: var(--b1-lh); font-weight: 600;">Details</h2>
+<dl style="margin: 0; display: flex; flex-direction: column; gap: var(--space-3); font-size: var(--b3-size); line-height: var(--b3-lh);">
+<div><dt style="font-weight: 600;">Category</dt><dd style="margin: 0;">Public-facing · Circular</dd></div>
+<div><dt style="font-weight: 600;">Issued by</dt><dd style="margin: 0;">[Section], Ministry of [Name]</dd></div>
+<div><dt style="font-weight: 600;">eOffice file no.</dt><dd style="margin: 0;">[File no.]</dd></div>
+</dl>
+</section>
+<section aria-labelledby="lang-title" style="background: #fff; border: 1px solid rgba(0,0,0,0.1); border-radius: var(--radius-2); padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); align-items: flex-start;">
+<h2 id="lang-title" style="margin: 0; font-size: var(--b1-size); line-height: var(--b1-lh); font-weight: 600;">Languages</h2>
+<p style="margin: 0; font-size: var(--b3-size); line-height: var(--b3-lh);">English: written. Hindi: not added yet. Both go in one BNL file.</p>
+<button class="tb" type="button">Add Hindi version</button>
+</section>
+</aside>
+</div>
+</main>
+</div>
+</div><div class="page" data-route="eo-diarise" data-title="Diarise a receipt – eOffice" hidden="" style="background: var(--neutral-100); color: #000; font-family: var(--font-sans); min-height: 100vh;">
+
+<header style="font-family: var(--font-sans); color: #000; background: #fff; border-bottom: 1px solid rgba(0,0,0,0.1);">
+<div style="padding: 12px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; min-height: 72px;">
+<a href="#/eo-home" style="display: flex; align-items: center; gap: 12px; color: #000; text-decoration: none; padding: 4px 0;">
+<svg aria-hidden="true" fill="none" height="40" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 48 48" width="40">
+<path d="M5 14 L5 40 L43 40.5 L43 16 L22 16 L18 11 L5 11 Z" fill="#f3e7ff"></path>
+<path d="M5 20 L43 19.6"></path>
+<path d="M13 28 L27 27.7 M13 33 L23 32.8"></path>
+</svg>
+<span style="display: flex; flex-direction: column;">
+<span style="font-family: var(--font-serif); font-weight: 700; font-size: 22px; line-height: 26px;">eOffice</span>
+<span style="font-size: 13px; line-height: 18px;">Ministry of [Name]</span>
+</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; font-size: 14px; line-height: 20px;">
+<div aria-label="Language" role="group" style="display: flex; align-items: center; gap: 4px;">
+<a aria-current="true" href="#" lang="en" style="color: #000; padding: 4px 10px; font-weight: 700; text-decoration: none; background: var(--violet-surface); border-radius: var(--radius-full);">English</a>
+<a href="#" hreflang="hi" lang="hi" style="color: #000; padding: 4px 10px;">हिन्दी</a>
+</div>
+<span style="display: flex; flex-direction: column; text-align: right;">
+<strong style="font-weight: 600;">[Name]</strong>
+<span>Central Registry Unit, [Section]</span>
+</span>
+<a href="#" style="color: #000; padding: 4px 0;">Sign out</a>
+</div>
+</div>
+</header>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch;">
+<div style="flex: 1 1 240px; max-width: 100%;">
+<nav aria-label="eOffice" style="font-family: var(--font-sans); color: #000; background: #fff; border-right: 1px solid rgba(0,0,0,0.1); box-sizing: border-box; height: 100%; min-height: 640px; padding: 24px 16px; display: flex; flex-direction: column; gap: 24px;">
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h2 style="margin: 0 12px 8px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase;">eFile</h2>
+<a aria-current="page" href="#/eo-diarise" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); background: var(--violet-surface); color: #000; font-weight: 700; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Receipts</a><a href="#" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Files</a><a href="#" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Drafts</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h2 style="margin: 0 12px 8px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase;">Public notices (BNL)</h2>
+<a href="#/eo-home" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Overview</a><a href="#/eo-new" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">New notice</a><a href="#/eo-review" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Waiting for me</a><a href="#/eo-status" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Sent and published</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h2 style="margin: 0 12px 8px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase;">Other</h2>
+<a href="#" style="display: block; padding: 10px 12px; color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Knowledge (KMS)</a>
+<a href="#" style="display: block; padding: 10px 12px; color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Help</a>
+</div>
+</nav>
+</div>
+<main style="flex: 999 1 560px; min-width: 0; padding: 40px 48px 80px; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-7);">
+<div style="display: flex; flex-direction: column; gap: var(--space-2); max-width: 720px;">
+<nav aria-label="Breadcrumb" style="font-size: var(--b3-size); line-height: 24px;"><a href="#">Receipts</a> / Diarise</nav>
+<h1 style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h4-size); line-height: 1.2; letter-spacing: var(--tracking-tight); color: #000;" tabindex="-1">Diarise a receipt</h1>
+<p style="margin: 0; font-size: var(--b1-size); line-height: var(--b1-lh);">For old files: scans, PDF, Word and other formats. The new tag sends a file to the BNL service.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-6);">
+<div style="flex: 999 1 560px; min-width: 0;">
+<div class="card card-base" style="border-radius:var(--radius-3);padding:var(--space-8)">
+<form aria-label="Receipt details" style="margin: 0; display: flex; flex-direction: column; gap: var(--space-6);">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); padding: var(--space-4); border: 1px dashed #767676; border-radius: var(--radius-2);">
+<svg aria-hidden="true" fill="none" height="40" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 64 64" width="40"><path d="M12 6 L36 5.5 L46 15 L46.5 54 L12.5 54.5 Z" fill="#fff"></path><path d="M36 5.5 L36.5 15.5 L46 15"></path><path d="M18 24 L38 23.6 M18 31 L34 30.8 M18 38 L30 37.8"></path></svg>
+<span style="flex: 1 1 200px; display: flex; flex-direction: column;"><strong style="font-size: var(--b2-size); line-height: var(--b2-lh);">[File name].pdf</strong><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">Scanned · 4 pages</span></span>
+<button class="tb" type="button">Choose another file</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: var(--space-5);">
+<div class="field"><label class="field-label" for="f-21">Diary no.</label><div class="field-box" style="height:44px"><input id="f-21" readonly="" type="text" value="[Given on save]"/></div></div>
+<div class="field"><label class="field-label" for="f-20">Date of letter</label><div class="field-box" style="height:44px"><input id="f-20" type="date"/></div></div>
+<div class="field"><label class="field-label" for="f-19">Received from</label><div class="field-box" style="height:44px"><input id="f-19" placeholder="Office or person" type="text"/></div></div>
+<div class="field"><label class="field-label" for="f-18">Grading</label><div class="sel-wrap"><select id="f-18" style="height:44px"><option disabled="" selected="" value="">Normal</option><option>Normal</option><option>Confidential</option><option>Secret</option><option>Top Secret</option></select><svg aria-hidden="true" class="sel-chev" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="14"><path d="m6 9 6 6 6-6"></path></svg></div></div>
+</div>
+<div class="field"><label class="field-label" for="f-17">Subject</label><div class="field-box" style="height:44px"><input id="f-17" placeholder="What the document is about" type="text"/></div></div>
+<fieldset style="margin: 0; padding: var(--space-6); border: 2px solid #000; border-radius: var(--radius-2); background: var(--violet-surface); display: flex; flex-direction: column; gap: var(--space-3);">
+<legend style="padding: 0 8px; font-size: var(--b2-size); line-height: var(--b2-lh); font-weight: 700;">Publish on the eGazette? <span style="font-weight: 500; font-size: var(--b4-size); padding: 2px 8px; margin-left: 4px; background: #fff; border-radius: var(--radius-full);">New</span></legend>
+<label style="display: flex; gap: var(--space-3); font-size: var(--b2-size); line-height: var(--b2-lh); min-height: 32px;"><input class="r" name="pub" type="radio" value="no"/> <span>No, internal only</span></label>
+<label style="display: flex; gap: var(--space-3); font-size: var(--b2-size); line-height: var(--b2-lh); min-height: 32px;"><input checked="" class="r" name="pub" type="radio" value="public"/> <span>Yes, public-facing (memorandum, order, circular, guideline, policy or form)</span></label>
+<label style="display: flex; gap: var(--space-3); font-size: var(--b2-size); line-height: var(--b2-lh); min-height: 32px;"><input class="r" name="pub" type="radio" value="law"/> <span>Yes, law (later phase)</span></label>
+<p style="margin: 0; font-size: var(--b3-size); line-height: var(--b3-lh);">Not sure? Choose No. A file graded Confidential or higher stays internal.</p>
+</fieldset>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-3);">
+<a class="btn btn-lg btn-secondary" href="#/eo-review">Diarise</a>
+<a class="btn btn-lg btn-ghost" href="#/eo-home">Cancel</a>
+</div>
+</form>
+</div>
+</div>
+<aside aria-label="About the tag" style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-4);">
+<div class="card card-panel" style="border-radius:var(--radius-3);padding:var(--space-6)">
+<div style="display: flex; flex-direction: column; gap: var(--space-3);">
+<h2 style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h7-size); line-height: 30px;">After you diarise</h2>
+<ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: var(--space-2); font-size: var(--b3-size); line-height: var(--b3-lh);">
+<li>The BNL service keeps the original and records its hash.</li>
+<li>It reads the text. Scans go through OCR.</li>
+<li>It suggests a category and converts the file to BNL.</li>
+<li>A person compares the original and the BNL text, then approves.</li>
+</ol>
+<p style="margin: 0; font-size: var(--b3-size); line-height: var(--b3-lh);">Nothing is published without that approval.</p>
+</div>
+</div>
+<div class="card card-base" style="border-radius:var(--radius-3);padding:var(--space-6)">
+<div style="display: flex; flex-direction: column; gap: var(--space-3); align-items: flex-start;">
+<h2 style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h7-size); line-height: 30px;">Many old files?</h2>
+<p style="margin: 0; font-size: var(--b3-size); line-height: var(--b3-lh);">Import them in bulk. Add a CSV list with each file’s department, date, grading and category.</p>
+<button class="tb" type="button">Start a bulk import</button>
+</div>
+</div>
+</aside>
+</div>
+</main>
+</div>
+</div><div class="page" data-route="eo-review" data-title="Review – eOffice" hidden="" style="background: var(--neutral-100); color: #000; font-family: var(--font-sans); min-height: 100vh;">
+
+<header style="font-family: var(--font-sans); color: #000; background: #fff; border-bottom: 1px solid rgba(0,0,0,0.1);">
+<div style="padding: 12px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; min-height: 72px;">
+<a href="#/eo-home" style="display: flex; align-items: center; gap: 12px; color: #000; text-decoration: none; padding: 4px 0;">
+<svg aria-hidden="true" fill="none" height="40" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 48 48" width="40">
+<path d="M5 14 L5 40 L43 40.5 L43 16 L22 16 L18 11 L5 11 Z" fill="#f3e7ff"></path>
+<path d="M5 20 L43 19.6"></path>
+<path d="M13 28 L27 27.7 M13 33 L23 32.8"></path>
+</svg>
+<span style="display: flex; flex-direction: column;">
+<span style="font-family: var(--font-serif); font-weight: 700; font-size: 22px; line-height: 26px;">eOffice</span>
+<span style="font-size: 13px; line-height: 18px;">Ministry of [Name]</span>
+</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; font-size: 14px; line-height: 20px;">
+<div aria-label="Language" role="group" style="display: flex; align-items: center; gap: 4px;">
+<a aria-current="true" href="#" lang="en" style="color: #000; padding: 4px 10px; font-weight: 700; text-decoration: none; background: var(--violet-surface); border-radius: var(--radius-full);">English</a>
+<a href="#" hreflang="hi" lang="hi" style="color: #000; padding: 4px 10px;">हिन्दी</a>
+</div>
+<span style="display: flex; flex-direction: column; text-align: right;">
+<strong style="font-weight: 600;">[Name]</strong>
+<span>Legal Publication Officer, [Section]</span>
+</span>
+<a href="#" style="color: #000; padding: 4px 0;">Sign out</a>
+</div>
+</div>
+</header>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch;">
+<div style="flex: 1 1 240px; max-width: 100%;">
+<nav aria-label="eOffice" style="font-family: var(--font-sans); color: #000; background: #fff; border-right: 1px solid rgba(0,0,0,0.1); box-sizing: border-box; height: 100%; min-height: 640px; padding: 24px 16px; display: flex; flex-direction: column; gap: 24px;">
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h2 style="margin: 0 12px 8px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase;">eFile</h2>
+<a href="#/eo-diarise" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Receipts</a><a href="#" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Files</a><a href="#" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Drafts</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h2 style="margin: 0 12px 8px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase;">Public notices (BNL)</h2>
+<a href="#/eo-home" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Overview</a><a href="#/eo-new" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">New notice</a><a aria-current="page" href="#/eo-review" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); background: var(--violet-surface); color: #000; font-weight: 700; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Waiting for me</a><a href="#/eo-status" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Sent and published</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h2 style="margin: 0 12px 8px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase;">Other</h2>
+<a href="#" style="display: block; padding: 10px 12px; color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Knowledge (KMS)</a>
+<a href="#" style="display: block; padding: 10px 12px; color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Help</a>
+</div>
+</nav>
+</div>
+<main style="flex: 999 1 560px; min-width: 0; padding: 32px 48px 80px; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-6);">
+<div style="display: flex; flex-direction: column; gap: var(--space-2);">
+<nav aria-label="Breadcrumb" style="font-size: var(--b3-size); line-height: 24px;"><a href="#/eo-home">Waiting for me</a> / Review</nav>
+<h1 style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h5-size); line-height: 1.25; color: #000;" tabindex="-1">Review: [Title of old circular, 2019]</h1>
+<p style="margin: 0; font-size: var(--b2-size); line-height: var(--b2-lh);">Legacy file, diarised as Receipt No. [No.]. eOffice converted it to BNL. Compare it with the original, then approve or return it.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: var(--space-4);">
+<section aria-labelledby="s-cat" style="background: #fff; border: 1px solid rgba(0,0,0,0.1); border-radius: var(--radius-2); padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-2); align-items: flex-start;">
+<h2 id="s-cat" style="margin: 0; font-size: var(--b3-size); line-height: var(--b3-lh); font-weight: 600;">Category (suggested)</h2>
+<p style="margin: 0; font-size: var(--b1-size); line-height: var(--b1-lh); font-weight: 600;">Public-facing · Circular</p>
+<p style="margin: 0; font-size: var(--b3-size); line-height: var(--b3-lh);">94% sure. Based on the title and issuing section.</p>
+<div style="display: flex; gap: var(--space-2);"><button aria-pressed="true" class="tb" style="background: var(--violet-surface); border: 2px solid #000;" type="button">Confirm</button><button class="tb" type="button">Change</button></div>
+</section>
+<section aria-labelledby="s-chk" style="background: #fff; border: 1px solid rgba(0,0,0,0.1); border-radius: var(--radius-2); padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-2);">
+<h2 id="s-chk" style="margin: 0; font-size: var(--b3-size); line-height: var(--b3-lh); font-weight: 600;">Schema and BNL rules</h2>
+<p style="margin: 0; font-size: var(--b1-size); line-height: var(--b1-lh); font-weight: 600;">1 problem</p>
+<p style="margin: 0; font-size: var(--b3-size); line-height: var(--b3-lh);">Clause numbering skips (c). Marked in the text.</p>
+</section>
+<section aria-labelledby="s-pd" style="background: #fff; border: 1px solid rgba(0,0,0,0.1); border-radius: var(--radius-2); padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-2);">
+<h2 id="s-pd" style="margin: 0; font-size: var(--b3-size); line-height: var(--b3-lh); font-weight: 600;">Personal data</h2>
+<p style="margin: 0; font-size: var(--b1-size); line-height: var(--b1-lh); font-weight: 600;">1 item found</p>
+<p style="margin: 0; font-size: var(--b3-size); line-height: var(--b3-lh);">A mobile number in part 2. Remove it before you approve.</p>
+</section>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: var(--space-5);">
+<section aria-labelledby="orig-title" style="display: flex; flex-direction: column; gap: var(--space-3);">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3);">
+<h2 id="orig-title" style="margin: 0; font-size: var(--b1-size); line-height: var(--b1-lh); font-weight: 600;">Original file</h2>
+<span style="font-size: var(--b3-size); line-height: var(--b3-lh);">Page 1 of 2 · OCR 98% sure</span>
+</div>
+<div style="background: #fff; border: 1px solid rgba(0,0,0,0.1); border-radius: var(--radius-3); padding: var(--space-6); display: flex; justify-content: center;">
+<svg aria-label="Scan of page 1 of the original circular" fill="none" height="440" role="img" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="max-width: 100%; height: auto;" viewbox="0 0 340 440" width="340">
+<path d="M14 10 L322 8 L326 430 L16 432 Z" fill="#fbfaf6"></path>
+<path d="M120 40 L220 39 M140 56 L200 55.5" stroke-width="3"></path>
+<path d="M110 76 L232 75"></path>
+<path d="M40 112 L300 110 M40 128 L296 126.5 M40 144 L260 143"></path>
+<path d="M40 176 L300 174 M40 192 L280 190.5 M40 208 L292 207 M40 224 L200 223"></path>
+<path d="M40 256 L296 254.5 M40 272 L288 271 M40 288 L170 287.5"></path>
+<rect fill="#ffd0b5" height="14" rx="3" stroke="none" width="96" x="172" y="280"></rect>
+<path d="M40 320 L300 318.5 M40 336 L250 335"></path>
+<path d="M210 384 L298 383 M226 400 L298 399.5"></path>
+</svg>
+</div>
+</section>
+<section aria-labelledby="bnl-title" style="display: flex; flex-direction: column; gap: var(--space-3);">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3);">
+<h2 id="bnl-title" style="margin: 0; font-size: var(--b1-size); line-height: var(--b1-lh); font-weight: 600;">BNL text</h2>
+<span style="font-size: var(--b3-size); line-height: var(--b3-lh);">You can edit it here</span>
+</div>
+<div style="background: #fff; border: 1px solid rgba(0,0,0,0.1); border-radius: var(--radius-3); padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-4); font-family: var(--font-serif); font-size: 17px; line-height: 28px;">
+<div style="text-align: center; display: flex; flex-direction: column;"><strong>MINISTRY OF [NAME]</strong><strong>CIRCULAR No. [No.]</strong><span>New Delhi, the [DD Month, 2019]</span></div>
+<p style="margin: 0;"><strong>1. [Heading].</strong>—[Text of part 1.]</p>
+<p style="margin: 0;"><strong>2. [Heading].</strong>—[Text of part 2. For questions, call [Name] on <mark style="background: #ffd0b5; color: #000; padding: 0 4px;">[mobile number]</mark>.]</p>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-2); font-family: var(--font-sans);"><button class="tb" type="button">Remove the number</button><button class="tb" type="button">Keep it, with a reason</button></div>
+<p style="margin: 0;">(a) [Text.] (b) [Text.] <mark style="background: #ffebb5; color: #000; padding: 0 4px;">(d) [Text.]</mark></p>
+<p style="margin: 0; font-family: var(--font-sans); font-size: var(--b3-size); line-height: var(--b3-lh); padding: var(--space-3); background: #ffebb5; border-radius: var(--radius-1);"><strong>Problem:</strong> clause (c) is missing. Check the original, then renumber or add it.</p>
+<p style="margin: 0;"><strong>3. [Heading].</strong>—[Text of part 3.]</p>
+</div>
+</section>
+</div>
+<section aria-labelledby="dec-title">
+<div class="card card-base card-elev" style="border-radius:var(--radius-3);padding:var(--space-7)">
+<form aria-labelledby="dec-title" style="margin: 0; display: flex; flex-direction: column; gap: var(--space-4);">
+<h2 id="dec-title" style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h7-size); line-height: 30px;">Your decision</h2>
+<div class="field"><label class="field-label" for="f-22">Comment (needed if you return it)</label><textarea aria-describedby="h-23" class="ta" id="f-22" rows="3"></textarea><span class="field-hint" id="h-23">Your decision and comment go on the file record.</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-3);">
+<a class="btn btn-lg btn-secondary" href="#/eo-sign">Approve and send for signature</a>
+<a class="btn btn-lg btn-ghost" href="#/eo-home">Return to author</a>
+</div>
+</form>
+</div>
+</section>
+</main>
+</div>
+</div><div class="page" data-route="eo-sign" data-title="Sign – eOffice" hidden="" style="background: var(--neutral-100); color: #000; font-family: var(--font-sans); min-height: 100vh;">
+
+<header style="font-family: var(--font-sans); color: #000; background: #fff; border-bottom: 1px solid rgba(0,0,0,0.1);">
+<div style="padding: 12px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; min-height: 72px;">
+<a href="#/eo-home" style="display: flex; align-items: center; gap: 12px; color: #000; text-decoration: none; padding: 4px 0;">
+<svg aria-hidden="true" fill="none" height="40" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 48 48" width="40">
+<path d="M5 14 L5 40 L43 40.5 L43 16 L22 16 L18 11 L5 11 Z" fill="#f3e7ff"></path>
+<path d="M5 20 L43 19.6"></path>
+<path d="M13 28 L27 27.7 M13 33 L23 32.8"></path>
+</svg>
+<span style="display: flex; flex-direction: column;">
+<span style="font-family: var(--font-serif); font-weight: 700; font-size: 22px; line-height: 26px;">eOffice</span>
+<span style="font-size: 13px; line-height: 18px;">Ministry of [Name]</span>
+</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; font-size: 14px; line-height: 20px;">
+<div aria-label="Language" role="group" style="display: flex; align-items: center; gap: 4px;">
+<a aria-current="true" href="#" lang="en" style="color: #000; padding: 4px 10px; font-weight: 700; text-decoration: none; background: var(--violet-surface); border-radius: var(--radius-full);">English</a>
+<a href="#" hreflang="hi" lang="hi" style="color: #000; padding: 4px 10px;">हिन्दी</a>
+</div>
+<span style="display: flex; flex-direction: column; text-align: right;">
+<strong style="font-weight: 600;">[Name]</strong>
+<span>Joint Secretary, [Section]</span>
+</span>
+<a href="#" style="color: #000; padding: 4px 0;">Sign out</a>
+</div>
+</div>
+</header>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch;">
+<div style="flex: 1 1 240px; max-width: 100%;">
+<nav aria-label="eOffice" style="font-family: var(--font-sans); color: #000; background: #fff; border-right: 1px solid rgba(0,0,0,0.1); box-sizing: border-box; height: 100%; min-height: 640px; padding: 24px 16px; display: flex; flex-direction: column; gap: 24px;">
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h2 style="margin: 0 12px 8px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase;">eFile</h2>
+<a href="#/eo-diarise" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Receipts</a><a href="#" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Files</a><a href="#" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Drafts</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h2 style="margin: 0 12px 8px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase;">Public notices (BNL)</h2>
+<a href="#/eo-home" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Overview</a><a href="#/eo-new" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">New notice</a><a aria-current="page" href="#/eo-review" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); background: var(--violet-surface); color: #000; font-weight: 700; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Waiting for me</a><a href="#/eo-status" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Sent and published</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h2 style="margin: 0 12px 8px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase;">Other</h2>
+<a href="#" style="display: block; padding: 10px 12px; color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Knowledge (KMS)</a>
+<a href="#" style="display: block; padding: 10px 12px; color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Help</a>
+</div>
+</nav>
+</div>
+<main style="flex: 999 1 560px; min-width: 0; padding: 32px 48px 80px; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-7);">
+<div style="display: flex; flex-direction: column; gap: var(--space-2); max-width: 760px;">
+<nav aria-label="Breadcrumb" style="font-size: var(--b3-size); line-height: 24px;"><a href="#/eo-home">Waiting for me</a> / Sign</nav>
+<h1 style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h5-size); line-height: 1.25; color: #000;" tabindex="-1">Sign: [Subject of circular]</h1>
+<p style="margin: 0; font-size: var(--b2-size); line-height: var(--b2-lh);">The Legal Publication Officer approved the BNL text. Your signature covers the text, its category and its details.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-6);">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-6);">
+<section aria-labelledby="what-title" style="background: #fff; border: 1px solid rgba(0,0,0,0.1); border-radius: var(--radius-3); padding: var(--space-7); display: flex; flex-direction: column; gap: var(--space-4);">
+<h2 id="what-title" style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h7-size); line-height: 30px;">What you sign</h2>
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: var(--space-4) var(--space-6); font-size: var(--b2-size); line-height: var(--b2-lh);">
+<div><dt style="font-size: var(--b3-size); line-height: var(--b3-lh); font-weight: 600;">Category</dt><dd style="margin: 0;">Public-facing · Circular</dd></div>
+<div><dt style="font-size: var(--b3-size); line-height: var(--b3-lh); font-weight: 600;">Languages</dt><dd style="margin: 0;">English and Hindi</dd></div>
+<div><dt style="font-size: var(--b3-size); line-height: var(--b3-lh); font-weight: 600;">BNL file hash</dt><dd style="margin: 0; font-family: ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere;">[7b02…9d4f]</dd></div>
+<div><dt style="font-size: var(--b3-size); line-height: var(--b3-lh); font-weight: 600;">eGazette will publish</dt><dd style="margin: 0;">BNL, PDF with a signed QR code, and a web page</dd></div>
+</dl>
+<a href="#/eo-editor" style="font-size: var(--b2-size); line-height: var(--b2-lh); font-weight: 500; padding: 6px 0; align-self: flex-start;">Read the BNL text</a>
+</section>
+<section aria-labelledby="how-title">
+<div class="card card-base card-elev" style="border-radius:var(--radius-3);padding:var(--space-7)">
+<form aria-labelledby="how-title" style="margin: 0; display: flex; flex-direction: column; gap: var(--space-5);">
+<h2 id="how-title" style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h7-size); line-height: 30px;">How do you want to sign?</h2>
+<fieldset style="margin: 0; padding: 0; border: none;">
+<legend style="position: absolute; left: -9999px;">Signing method</legend>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: var(--space-3);">
+<label style="display: flex; gap: var(--space-3); padding: var(--space-4); border: 1px solid #767676; border-radius: var(--radius-2); cursor: pointer;">
+<input class="r" name="method" type="radio" value="self"/>
+<span style="display: flex; flex-direction: column; gap: 2px;"><strong style="font-size: var(--b2-size); line-height: var(--b2-lh);">Sign it yourself</strong><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">Use your DSC token or eSign. Then eOffice sends it for assent.</span></span>
+</label>
+<label style="display: flex; gap: var(--space-3); padding: var(--space-4); border: 2px solid #000; border-radius: var(--radius-2); background: var(--violet-surface); cursor: pointer;">
+<input checked="" class="r" name="method" type="radio" value="eoffice"/>
+<span style="display: flex; flex-direction: column; gap: 2px;"><strong style="font-size: var(--b2-size); line-height: var(--b2-lh);">Sign through eOffice</strong><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">eOffice is the central signing service. It adds the department signature and starts the signature flow.</span></span>
+</label>
+</div>
+</fieldset>
+<label style="display: flex; gap: var(--space-3); font-size: var(--b2-size); line-height: var(--b2-lh);"><input class="r" name="read" type="checkbox"/> I have read the BNL text and its details.</label>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-3);">
+<a class="btn btn-lg btn-secondary" href="#/eo-status">Sign</a>
+<a class="btn btn-lg btn-ghost" href="#/eo-home">Not now</a>
+</div>
+</form>
+</div>
+</section>
+</div>
+<aside aria-labelledby="chain-title" style="flex: 1 1 300px; min-width: 0;">
+<div class="card card-panel" style="border-radius:var(--radius-3);padding:var(--space-6)">
+<div style="display: flex; flex-direction: column; gap: var(--space-4);">
+<h2 id="chain-title" style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h7-size); line-height: 30px;">Signature flow</h2>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--space-4);">
+<li style="display: flex; gap: var(--space-3);"><span aria-hidden="true" style="width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%; background: #000; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700;">1</span><span style="display: flex; flex-direction: column;"><strong style="font-size: var(--b2-size); line-height: var(--b2-lh);">Reviewed</strong><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">Legal Publication Officer · Done [DD Mon 2026]</span></span></li>
+<li aria-current="step" style="display: flex; gap: var(--space-3);"><span aria-hidden="true" style="width: 28px; height: 28px; flex-shrink: 0; box-sizing: border-box; border-radius: 50%; border: 2px solid #000; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700;">2</span><span style="display: flex; flex-direction: column;"><strong style="font-size: var(--b2-size); line-height: var(--b2-lh);">Department signature</strong><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">You · Now</span></span></li>
+<li style="display: flex; gap: var(--space-3);"><span aria-hidden="true" style="width: 28px; height: 28px; flex-shrink: 0; box-sizing: border-box; border-radius: 50%; border: 1px solid #767676; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px;">3</span><span style="display: flex; flex-direction: column;"><strong style="font-size: var(--b2-size); line-height: var(--b2-lh);">Assent</strong><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">[Authorising office] · Set by type (President, Minister or other)</span></span></li>
+<li style="display: flex; gap: var(--space-3);"><span aria-hidden="true" style="width: 28px; height: 28px; flex-shrink: 0; box-sizing: border-box; border-radius: 50%; border: 1px solid #767676; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px;">4</span><span style="display: flex; flex-direction: column;"><strong style="font-size: var(--b2-size); line-height: var(--b2-lh);">Sent to the eGazette</strong><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">eOffice sends it after the last signature</span></span></li>
+</ol>
+</div>
+</div>
+</aside>
+</div>
+</main>
+</div>
+</div><div class="page" data-route="eo-status" data-title="Published notice – eOffice" hidden="" style="background: var(--neutral-100); color: #000; font-family: var(--font-sans); min-height: 100vh;">
+
+<header style="font-family: var(--font-sans); color: #000; background: #fff; border-bottom: 1px solid rgba(0,0,0,0.1);">
+<div style="padding: 12px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; min-height: 72px;">
+<a href="#/eo-home" style="display: flex; align-items: center; gap: 12px; color: #000; text-decoration: none; padding: 4px 0;">
+<svg aria-hidden="true" fill="none" height="40" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 48 48" width="40">
+<path d="M5 14 L5 40 L43 40.5 L43 16 L22 16 L18 11 L5 11 Z" fill="#f3e7ff"></path>
+<path d="M5 20 L43 19.6"></path>
+<path d="M13 28 L27 27.7 M13 33 L23 32.8"></path>
+</svg>
+<span style="display: flex; flex-direction: column;">
+<span style="font-family: var(--font-serif); font-weight: 700; font-size: 22px; line-height: 26px;">eOffice</span>
+<span style="font-size: 13px; line-height: 18px;">Ministry of [Name]</span>
+</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; font-size: 14px; line-height: 20px;">
+<div aria-label="Language" role="group" style="display: flex; align-items: center; gap: 4px;">
+<a aria-current="true" href="#" lang="en" style="color: #000; padding: 4px 10px; font-weight: 700; text-decoration: none; background: var(--violet-surface); border-radius: var(--radius-full);">English</a>
+<a href="#" hreflang="hi" lang="hi" style="color: #000; padding: 4px 10px;">हिन्दी</a>
+</div>
+<span style="display: flex; flex-direction: column; text-align: right;">
+<strong style="font-weight: 600;">[Name]</strong>
+<span>Section Officer, [Section]</span>
+</span>
+<a href="#" style="color: #000; padding: 4px 0;">Sign out</a>
+</div>
+</div>
+</header>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch;">
+<div style="flex: 1 1 240px; max-width: 100%;">
+<nav aria-label="eOffice" style="font-family: var(--font-sans); color: #000; background: #fff; border-right: 1px solid rgba(0,0,0,0.1); box-sizing: border-box; height: 100%; min-height: 640px; padding: 24px 16px; display: flex; flex-direction: column; gap: 24px;">
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h2 style="margin: 0 12px 8px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase;">eFile</h2>
+<a href="#/eo-diarise" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Receipts</a><a href="#" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Files</a><a href="#" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Drafts</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h2 style="margin: 0 12px 8px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase;">Public notices (BNL)</h2>
+<a href="#/eo-home" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Overview</a><a href="#/eo-new" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">New notice</a><a href="#/eo-review" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Waiting for me</a><a aria-current="page" href="#/eo-status" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); background: var(--violet-surface); color: #000; font-weight: 700; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Sent and published</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h2 style="margin: 0 12px 8px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase;">Other</h2>
+<a href="#" style="display: block; padding: 10px 12px; color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Knowledge (KMS)</a>
+<a href="#" style="display: block; padding: 10px 12px; color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Help</a>
+</div>
+</nav>
+</div>
+<main style="flex: 999 1 560px; min-width: 0; padding: 32px 48px 80px; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-7);">
+<div style="display: flex; flex-direction: column; gap: var(--space-2);">
+<nav aria-label="Breadcrumb" style="font-size: var(--b3-size); line-height: 24px;"><a href="#/eo-home">Public notices</a> / Sent and published</nav>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3);">
+<span class="badge badge-success"><span aria-hidden="true" class="badge-dot"></span>Published</span>
+<span class="tag tag-primary">Public-facing</span>
+<span style="font-size: var(--b3-size); line-height: var(--b3-lh); font-weight: 600;">Circular</span>
+</div>
+<h1 style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h5-size); line-height: 1.25; color: #000;" tabindex="-1">[Subject of circular]</h1>
+</div>
+<section aria-labelledby="live-title">
+<div class="card card-panel" style="border-radius:var(--radius-3);padding:var(--space-7)">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-6);">
+<svg aria-hidden="true" fill="none" height="80" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" style="flex-shrink: 0;" viewbox="0 0 64 64" width="80">
+<path d="M32 4 L37 9 L44 7 L46 14 L53 16 L51 23 L57 28 L52 33 L55 40 L48 43 L47 50 L40 49 L35 55 L30 50 L23 53 L20 46 L13 44 L15 37 L9 32 L14 27 L11 20 L18 18 L19 11 L26 12 Z" fill="#fff"></path>
+<circle cx="32" cy="30" fill="#cfeace" r="13"></circle>
+<path d="M26 30 L30 34 L38 25" stroke-width="2.8"></path>
+</svg>
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-4);">
+<h2 id="live-title" style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h6-size); line-height: 1.3;">Live on the eGazette</h2>
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: var(--space-4) var(--space-6); font-size: var(--b2-size); line-height: var(--b2-lh);">
+<div><dt style="font-size: var(--b3-size); line-height: var(--b3-lh); font-weight: 600;">Gazette ID</dt><dd style="margin: 0;">CG-DL-E-[DDMMYYYY]-[No.]</dd></div>
+<div><dt style="font-size: var(--b3-size); line-height: var(--b3-lh); font-weight: 600;">Permanent identifier (AKN)</dt><dd style="margin: 0; font-family: ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere;">/akn/in/doc/circular/2026/[no.]/eng</dd></div>
+<div><dt style="font-size: var(--b3-size); line-height: var(--b3-lh); font-weight: 600;">Sealed by</dt><dd style="margin: 0;">eGazette, Department of Publication</dd></div>
+<div><dt style="font-size: var(--b3-size); line-height: var(--b3-lh); font-weight: 600;">Official time stamp</dt><dd style="margin: 0;">[DD Mon 2026, HH:MM:SS IST]</dd></div>
+</dl>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-3);">
+<a class="btn btn-md btn-inverse" href="#/notice">See it on the eGazette</a>
+<button class="btn btn-md btn-ghost" type="button">Copy link</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-6);">
+<section aria-labelledby="rec-title" style="flex: 999 1 520px; min-width: 0; background: #fff; border: 1px solid rgba(0,0,0,0.1); border-radius: var(--radius-3); padding: var(--space-7); display: flex; flex-direction: column; gap: var(--space-4);">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-3);">
+<h2 id="rec-title" style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h7-size); line-height: 30px;">Record of steps</h2>
+<a href="#" style="font-size: var(--b3-size); line-height: 24px; font-weight: 500;">Open the full audit log</a>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--space-4);">
+<li style="display: flex; gap: var(--space-3);"><span aria-hidden="true" style="width: 12px; height: 12px; margin-top: 6px; flex-shrink: 0; border-radius: 50%; border: 2px solid #000; box-sizing: border-box;"></span><span style="display: flex; flex-direction: column;"><strong style="font-size: var(--b2-size); line-height: var(--b2-lh);">Drafted in the BNL Editor</strong><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">[Name], Section Officer · [DD Mon 2026, HH:MM]</span></span></li>
+<li style="display: flex; gap: var(--space-3);"><span aria-hidden="true" style="width: 12px; height: 12px; margin-top: 6px; flex-shrink: 0; border-radius: 50%; border: 2px solid #000; box-sizing: border-box;"></span><span style="display: flex; flex-direction: column;"><strong style="font-size: var(--b2-size); line-height: var(--b2-lh);">Reviewed and approved</strong><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">Legal Publication Officer · [DD Mon 2026, HH:MM]</span></span></li>
+<li style="display: flex; gap: var(--space-3);"><span aria-hidden="true" style="width: 12px; height: 12px; margin-top: 6px; flex-shrink: 0; border-radius: 50%; border: 2px solid #000; box-sizing: border-box;"></span><span style="display: flex; flex-direction: column;"><strong style="font-size: var(--b2-size); line-height: var(--b2-lh);">Department signature, through eOffice</strong><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">[Name], Joint Secretary · [DD Mon 2026, HH:MM]</span></span></li>
+<li style="display: flex; gap: var(--space-3);"><span aria-hidden="true" style="width: 12px; height: 12px; margin-top: 6px; flex-shrink: 0; border-radius: 50%; border: 2px solid #000; box-sizing: border-box;"></span><span style="display: flex; flex-direction: column;"><strong style="font-size: var(--b2-size); line-height: var(--b2-lh);">Assent</strong><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">[Authorising office] · [DD Mon 2026, HH:MM]</span></span></li>
+<li style="display: flex; gap: var(--space-3);"><span aria-hidden="true" style="width: 12px; height: 12px; margin-top: 6px; flex-shrink: 0; border-radius: 50%; border: 2px solid #000; box-sizing: border-box;"></span><span style="display: flex; flex-direction: column;"><strong style="font-size: var(--b2-size); line-height: var(--b2-lh);">Sent to the eGazette</strong><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">Intake receipt no. [No.] · [DD Mon 2026, HH:MM]</span></span></li>
+<li style="display: flex; gap: var(--space-3);"><span aria-hidden="true" style="width: 12px; height: 12px; margin-top: 6px; flex-shrink: 0; border-radius: 50%; background: #000;"></span><span style="display: flex; flex-direction: column;"><strong style="font-size: var(--b2-size); line-height: var(--b2-lh);">Published, with seal and time stamp</strong><span style="font-size: var(--b3-size); line-height: var(--b3-lh);">eGazette · [DD Mon 2026, HH:MM:SS]</span></span></li>
+</ol>
+</section>
+<aside aria-labelledby="act-title" style="flex: 1 1 300px; min-width: 0; background: #fff; border: 1px solid rgba(0,0,0,0.1); border-radius: var(--radius-3); padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-4); align-items: flex-start;">
+<h2 id="act-title" style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h7-size); line-height: 30px;">Changes after publication</h2>
+<p style="margin: 0; font-size: var(--b3-size); line-height: var(--b3-lh);">A published notice cannot be edited. Publish a new notice to replace it, or withdraw it.</p>
+<a class="btn btn-md btn-outline" href="#/eo-withdraw">Withdraw this notice</a>
+<p style="margin: 0; font-size: var(--b3-size); line-height: var(--b3-lh);">To change its category, a competent authority must decide and a second person must approve.</p>
+<a href="#" style="font-size: var(--b3-size); line-height: 24px; font-weight: 500;">Ask to change the category</a>
+</aside>
+</div>
+</main>
+</div>
+</div><div class="page" data-route="eo-withdraw" data-title="Withdraw a notice – eOffice" hidden="" style="background: var(--neutral-100); color: #000; font-family: var(--font-sans); min-height: 100vh;">
+<header style="font-family: var(--font-sans); color: #000; background: #fff; border-bottom: 1px solid rgba(0,0,0,0.1);">
+<div style="padding: 12px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; min-height: 72px;">
+<a href="#/eo-home" style="display: flex; align-items: center; gap: 12px; color: #000; text-decoration: none; padding: 4px 0;">
+<svg aria-hidden="true" fill="none" height="40" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 48 48" width="40">
+<path d="M5 14 L5 40 L43 40.5 L43 16 L22 16 L18 11 L5 11 Z" fill="#f3e7ff"></path>
+<path d="M5 20 L43 19.6"></path>
+<path d="M13 28 L27 27.7 M13 33 L23 32.8"></path>
+</svg>
+<span style="display: flex; flex-direction: column;">
+<span style="font-family: var(--font-serif); font-weight: 700; font-size: 22px; line-height: 26px;">eOffice</span>
+<span style="font-size: 13px; line-height: 18px;">Ministry of [Name]</span>
+</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; font-size: 14px; line-height: 20px;">
+<div aria-label="Language" role="group" style="display: flex; align-items: center; gap: 4px;">
+<a aria-current="true" href="#" lang="en" style="color: #000; padding: 4px 10px; font-weight: 700; text-decoration: none; background: var(--violet-surface); border-radius: var(--radius-full);">English</a>
+<a href="#" hreflang="hi" lang="hi" style="color: #000; padding: 4px 10px;">हिन्दी</a>
+</div>
+<span style="display: flex; flex-direction: column; text-align: right;">
+<strong style="font-weight: 600;">[Name]</strong>
+<span>Section Officer, [Section]</span>
+</span>
+<a href="#" style="color: #000; padding: 4px 0;">Sign out</a>
+</div>
+</div>
+</header>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch;">
+<div style="flex: 1 1 240px; max-width: 100%;">
+<nav aria-label="eOffice" style="font-family: var(--font-sans); color: #000; background: #fff; border-right: 1px solid rgba(0,0,0,0.1); box-sizing: border-box; height: 100%; min-height: 640px; padding: 24px 16px; display: flex; flex-direction: column; gap: 24px;">
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h2 style="margin: 0 12px 8px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase;">eFile</h2>
+<a href="#/eo-diarise" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Receipts</a><a href="#" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Files</a><a href="#" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Drafts</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h2 style="margin: 0 12px 8px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase;">Public notices (BNL)</h2>
+<a href="#/eo-home" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Overview</a><a href="#/eo-new" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">New notice</a><a href="#/eo-review" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Waiting for me</a><a aria-current="page" href="#/eo-status" style="display: block; padding: 10px 12px; border-radius: var(--radius-1); background: var(--violet-surface); color: #000; font-weight: 700; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Sent and published</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h2 style="margin: 0 12px 8px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase;">Other</h2>
+<a href="#" style="display: block; padding: 10px 12px; color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Knowledge (KMS)</a>
+<a href="#" style="display: block; padding: 10px 12px; color: #000; text-decoration: none; font-size: var(--b2-size); line-height: var(--b2-lh);">Help</a>
+</div>
+</nav>
+</div>
+<main style="flex: 999 1 560px; min-width: 0; padding: 64px 24px; box-sizing: border-box; background: rgba(0,0,0,0.45); display: flex; justify-content: center; align-items: flex-start;">
+<div aria-describedby="wd-desc" aria-labelledby="wd-title" aria-modal="true" role="dialog" style="width: 100%; max-width: 640px; background: #fff; border-radius: var(--radius-3); box-shadow: var(--elevation-3); padding: var(--space-8); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-5);">
+<div style="display: flex; flex-direction: column; gap: var(--space-2);">
+<h1 id="wd-title" style="margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: var(--h6-size); line-height: 1.3; color: #000;" tabindex="-1">Withdraw [Subject of circular]?</h1>
+<p id="wd-desc" style="margin: 0; font-size: var(--b2-size); line-height: var(--b2-lh);">The notice stays on the eGazette with a withdrawal record: the date, the reason and who withdrew it. Links to it still work.</p>
+</div>
+<form aria-label="Withdrawal details" style="margin: 0; display: flex; flex-direction: column; gap: var(--space-5);">
+<div class="field"><label class="field-label" for="f-27">Reason (shown to the public)</label><textarea class="ta" id="f-27" required="" rows="3"></textarea></div>
+<div class="field"><label class="field-label" for="f-26">Replaced by (optional)</label><div class="field-box" style="height:44px"><input id="f-26" placeholder="Search your published notices" type="text"/></div></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: var(--space-5);">
+<div class="field"><label class="field-label" for="f-25">Competent authority</label><div class="sel-wrap"><select id="f-25" style="height:44px"><option disabled="" selected="" value="">Select</option><option>a</option><option>u</option><option>t</option><option>h</option><option>o</option><option>r</option><option>i</option><option>t</option><option>i</option><option>e</option><option>s</option></select><svg aria-hidden="true" class="sel-chev" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="14"><path d="m6 9 6 6 6-6"></path></svg></div></div>
+<div class="field"><label class="field-label" for="f-24">Second approver</label><div class="sel-wrap"><select id="f-24" style="height:44px"><option disabled="" selected="" value="">Select</option><option>a</option><option>p</option><option>p</option><option>r</option><option>o</option><option>v</option><option>e</option><option>r</option><option>s</option></select><svg aria-hidden="true" class="sel-chev" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="14"><path d="m6 9 6 6 6-6"></path></svg></div></div>
+</div>
+<p style="margin: 0; padding: var(--space-4); background: var(--violet-surface); border-radius: var(--radius-1); font-size: var(--b3-size); line-height: var(--b3-lh);">The second approver must agree. Then eOffice sends the withdrawal to the eGazette, and the record of steps gets a new entry.</p>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-3);">
+<a class="btn btn-lg btn-secondary" href="#/eo-status">Send for approval</a>
+<a class="btn btn-lg btn-ghost" href="#/eo-status">Cancel</a>
+</div>
+</form>
+</div>
+</main>
+</div>
+</div>
+<footer class="site-chrome" style="font-family: var(--font-sans); color: #000; background: var(--neutral-100); border-top: 1px solid rgba(0,0,0,0.1);">
 <div style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-8);">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: var(--space-7);">
 <div style="display: flex; flex-direction: column; gap: var(--space-3);">
@@ -1594,13 +2505,14 @@ a:hover>.card-i.card-elev{box-shadow:var(--elevation-3)}
 </footer>
 <script>
 (function(){
-  var NAV = {"home":"home","search":"search","notice":"search","notice-withdrawn":"search","notice-reference":"laws","laws":"laws","verify":"verify","publish":null};
+  var NAV = {"home": "home", "search": "search", "notice": "search", "notice-withdrawn": "search", "notice-reference": "laws", "laws": "laws", "verify": "verify", "publish": null};
   function show(route, focus){
-    var pages = document.querySelectorAll('.page');
-    var found = false;
-    pages.forEach(function(p){ var on = p.dataset.route === route; p.hidden = !on; if(on) found = p; });
+    var found = null;
+    document.querySelectorAll('.page').forEach(function(p){ var on = p.dataset.route === route; p.hidden = !on; if(on) found = p; });
     if(!found){ route = 'home'; found = document.querySelector('.page[data-route="home"]'); found.hidden = false; }
-    document.title = found.dataset.title + ' – eGazette';
+    var eo = route.indexOf('eo-') === 0;
+    document.querySelectorAll('.site-chrome').forEach(function(c){ c.hidden = eo; });
+    document.title = found.dataset.title;
     var cur = NAV[route];
     document.querySelectorAll('[data-nav]').forEach(function(a){
       if(a.dataset.nav === cur) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
@@ -1616,13 +2528,14 @@ a:hover>.card-i.card-elev{box-shadow:var(--elevation-3)}
     var h = a.getAttribute('href');
     if(h === '#'){ e.preventDefault(); return; }
     if(h.indexOf('#/') === 0) return;
-    var t = document.getElementById(h.slice(1));
-    if(t){ e.preventDefault(); t.scrollIntoView(); if(!t.hasAttribute('tabindex')) t.setAttribute('tabindex','-1'); t.focus({preventScroll:true}); }
+    e.preventDefault();
+    var page = document.querySelector('.page:not([hidden])');
+    var t = h === '#main' ? (page.querySelector('main') || page) : document.getElementById(h.slice(1));
+    if(t){ t.scrollIntoView(); if(!t.hasAttribute('tabindex')) t.setAttribute('tabindex','-1'); t.focus({preventScroll:true}); }
   });
   document.addEventListener('submit', function(e){
     e.preventDefault();
-    var f = e.target;
-    if(f.getAttribute('role') === 'search'){ location.hash = '#/search'; }
+    if(e.target.getAttribute('role') === 'search') location.hash = '#/search';
   });
   show(route(), false);
 })();
